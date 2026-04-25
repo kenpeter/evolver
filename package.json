@@ -30,7 +30,11 @@
     "review": "node index.js review",
     "a2a:export": "node scripts/a2a_export.js",
     "a2a:ingest": "node scripts/a2a_ingest.js",
-    "a2a:promote": "node scripts/a2a_promote.js"
+    "a2a:promote": "node scripts/a2a_promote.js",
+    "test": "node --test test/opencode/*.test.js",
+    "test:opencode": "node --test test/opencode/*.test.js",
+    "test:plugin": "node --test test/opencode/plugin.test.js",
+    "test:integration": "node --test test/opencode/integration.test.js"
   },
   "dependencies": {
     "dotenv": "^16.4.7"
