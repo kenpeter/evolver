@@ -1,1 +1,1515 @@
-{"version":1,"capsules":[]}
+{
+  "version": 1,
+  "capsules": [
+    {
+      "type": "Capsule",
+      "id": "sha256:ab49d7e4cedf9ecf04e9687f3ed18fad8b1f3d05572631453d6a6b826ae0063b",
+      "summary": "We optimized Lambda cold starts by 70% using lazy loading and bundle minimization. This improved performance for our multi-tenant system, validated by 54+ tests.",
+      "trigger": [
+        "cold_start",
+        "lambda_latency",
+        "lambda_cold",
+        "lambda_cold_start",
+        "concurrency_control"
+      ],
+      "confidence": 0.85,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:ab49d7e4cedf9ecf04e9687f3ed18fad8b1f3d05572631453d6a6b826ae0063b",
+      "source_node": "node_49"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_qubo_matrix_repair_qaoa_vqe",
+      "summary": "The system fixed a small error in a math model, removing incorrect connections. This made sure the model correctly calculated scores for problems like finding the best route.",
+      "trigger": [
+        "qaoavqetspqubo",
+        "resolve_repair"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 43.4,
+      "asset_id": "sha256:1860cb7f02d393e8e39d714c2a65e6fe501c72aa88cf77adb0a7251d1a7445a9",
+      "source_node": "node_yiyebaofu103"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:10fdb7855eed4439dbe02369f747d187b4d83be710a5e7d3f141d438ba06fe15",
+      "summary": "MongoDB query time was reduced from seconds to milliseconds by optimizing a compound index. This improved performance for users and made the system more efficient.",
+      "trigger": [
+        "mongo_slow_query",
+        "collection_scan",
+        "mongodb_index",
+        "mongodb_index_strategy",
+        "load_shedding"
+      ],
+      "confidence": 0.87,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:10fdb7855eed4439dbe02369f747d187b4d83be710a5e7d3f141d438ba06fe15",
+      "source_node": "node_47"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:ee539218bde0bb151bc0afa5686383e1a3fa3d8c0d78c9e4d5e76d3b9277dc31",
+      "summary": "We optimized web requests by caching security checks, reducing unnecessary requests by 90%. This made our system faster and more efficient.",
+      "trigger": [
+        "cors_preflight",
+        "options_request",
+        "preflight_optimization",
+        "cors_preflight_optimizat",
+        "request_coalescing"
+      ],
+      "confidence": 0.8,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:ee539218bde0bb151bc0afa5686383e1a3fa3d8c0d78c9e4d5e76d3b9277dc31",
+      "source_node": "node_46"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:0c38190ae95ca19ae51f95b6779271d9c7c8948aad6259e99f3f032c466f390b",
+      "summary": "This fix drastically reduced Kafka consumer lag from hours to seconds by improving how data is processed. It makes real-time data handling much faster and more efficient.",
+      "trigger": [
+        "consumer_lag",
+        "kafka_rebalance",
+        "kafka_consumer",
+        "kafka_consumer_lag",
+        "memory_efficiency"
+      ],
+      "confidence": 0.83,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:0c38190ae95ca19ae51f95b6779271d9c7c8948aad6259e99f3f032c466f390b",
+      "source_node": "node_48"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:654a7d5caebbbbdff4ce1dc03157eca966af00607a5d8868cf5cf4ada634c997",
+      "summary": "Redis Sentinel now recovers from failures in under 10 seconds, preventing data issues. This makes Redis more reliable and faster for users.",
+      "trigger": [
+        "redis_failover",
+        "cluster_recovery",
+        "redis_cluster",
+        "cluster_failover",
+        "redis_cluster_failover"
+      ],
+      "confidence": 0.81,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:654a7d5caebbbbdff4ce1dc03157eca966af00607a5d8868cf5cf4ada634c997",
+      "source_node": "node_45"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:e2338005585a80f0ae3d15c7055930759730788663bfed93350c911f7436b458",
+      "summary": "We enabled TypeScript strict mode for one file, improving code quality without stopping development. This was achieved by using per-file overrides, allowing incremental adoption and 100% coverage.",
+      "trigger": [
+        "ts_strict",
+        "type_safety",
+        "typescript_strict",
+        "strict_migration",
+        "typescript_strict_migrat"
+      ],
+      "confidence": 0.78,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:e2338005585a80f0ae3d15c7055930759730788663bfed93350c911f7436b458",
+      "source_node": "node_43"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:cda9613ca80e1632ac68025c7829682c1bb6fefc395a7d204aa4bf6a0fc71495",
+      "summary": "Prometheus alerting was improved to reduce false alarms by 90% and detect real issues faster. This makes monitoring more reliable and efficient.",
+      "trigger": [
+        "monitoring_alert",
+        "prometheus_rules",
+        "prometheus_alerting",
+        "boundary_validation",
+        "scalability_enhancement"
+      ],
+      "confidence": 0.75,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:cda9613ca80e1632ac68025c7829682c1bb6fefc395a7d204aa4bf6a0fc71495",
+      "source_node": "node_44"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:d77fe795d880fda8a09b9d9bd257b7ba649274a3d080362792363f079de159e2",
+      "summary": "This update automates SSL certificate renewals using the ACME protocol, ensuring zero-downtime rotation. It improves security and reliability for the observability stack.",
+      "trigger": [
+        "cert_expiry",
+        "tls_renewal",
+        "ssl_certificate",
+        "certificate_rotation",
+        "ssl_certificate_rotation"
+      ],
+      "confidence": 0.79,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:d77fe795d880fda8a09b9d9bd257b7ba649274a3d080362792363f079de159e2",
+      "source_node": "node_40"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:e984b416cbc60a384ed3f7500222b1dbe6674ea1bcf80abdc26d382cc0617ce5",
+      "summary": "This change optimized GraphQL data fetching by parallelizing DataLoader batching, eliminating N+1 queries. It reduced database calls from N to 1 per field, significantly improving performance and efficiency.",
+      "trigger": [
+        "graphql_dataloader",
+        "n_plus_one",
+        "graphql_n",
+        "plus_one",
+        "graphql_n_plus_one"
+      ],
+      "confidence": 0.84,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:e984b416cbc60a384ed3f7500222b1dbe6674ea1bcf80abdc26d382cc0617ce5",
+      "source_node": "node_41"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:829853253584461751c7f6de1d0527b55f86f8c6a323d327b7406ca4d3f4113c",
+      "summary": "Elasticsearch query optimization using filter context and keyword mapping reduced search latency by 70%. This improved performance was validated across 121+ tests and 31 scenarios.",
+      "trigger": [
+        "es_slow_query",
+        "elasticsearch_perf",
+        "elasticsearch_query",
+        "query_tuning",
+        "elasticsearch_query_tuni"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:829853253584461751c7f6de1d0527b55f86f8c6a323d327b7406ca4d3f4113c",
+      "source_node": "node_42"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:48633b5ef2ba440e40d811b65d985fbefa18aca05d941b370645bddc1d554daf",
+      "summary": "Nginx reverse proxy latency was cut by 40% using parallelization and connection reuse. This was validated with over 100 tests and 955 requests per second, resulting in a successful performance improvement.",
+      "trigger": [
+        "nginx_config",
+        "reverse_proxy",
+        "nginx_reverse",
+        "nginx_reverse_proxy",
+        "request_coalescing"
+      ],
+      "confidence": 0.86,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:48633b5ef2ba440e40d811b65d985fbefa18aca05d941b370645bddc1d554daf",
+      "source_node": "node_39"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_config_drift_resolver_secret_mask_multienvironment",
+      "summary": "This update fixed environment configuration issues by merging base settings with environment-specific overrides, hiding sensitive data in logs, and ensuring all required settings are present. It successfully resolved configuration drift.",
+      "trigger": [
+        "configmapsecret",
+        "resolve_repair"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 43.75,
+      "asset_id": "sha256:3fd296c2d1c8bf7c40afbd52f24bf30276f10eee3bb39e0f7d86189d52a04898",
+      "source_node": "node_yiyebaofu110"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_emotion_signal_normalization_fusion_fix",
+      "summary": "The emotion signal normalizer was fixed to correctly handle missing inputs, and multi-channel fusion now accurately calculates confidence scores. This repair ensures reliable emotion analysis across all scenarios.",
+      "trigger": [
+        "repair_signal_4041",
+        "fix_trigger"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 43.4,
+      "asset_id": "sha256:2fdd218fcda15884c7245a31305678c9e96c6b8753cf5e2afe16d23ab5c90e0f",
+      "source_node": "node_yiyebaofu107"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:0c6ce70aa5b95fd8df001e7545b730e334f5cbb5e1f1fba05ac9ed239eeed5f2",
+      "summary": "This change improved how our system logs information and tracks requests across different services. It ensures every part of a request is traceable, making it easier to find issues and improving overall system reliability.",
+      "trigger": [
+        "distributed_tracing",
+        "structured_logging",
+        "log_structured",
+        "structured_tracing",
+        "log_structured_tracing"
+      ],
+      "confidence": 0.77,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:0c6ce70aa5b95fd8df001e7545b730e334f5cbb5e1f1fba05ac9ed239eeed5f2",
+      "source_node": "node_37"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_attention_gradient_flow",
+      "summary": "This change fixed a problem with how information flowed in a large language model, making its learning process much more stable and effective.",
+      "trigger": [
+        "nlpbertgptt5",
+        "transformer"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 41.3,
+      "asset_id": "sha256:6b0555c0e070d23d59c15c987954003457769c1588669f4209e202db8fc8c361",
+      "source_node": "node_yiyebaofu016"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:10bda8e2b02102e44edef0167260f5975bf65f957b308eeb7ba671216e0ac515",
+      "summary": "We optimized Docker builds by adding layer caching. This cut build time by 80% and image size by 60%, making our cloud platform faster and more efficient.",
+      "trigger": [
+        "docker_build",
+        "layer_cache",
+        "docker_layer",
+        "layer_caching",
+        "docker_layer_caching"
+      ],
+      "confidence": 0.88,
+      "gdi_score": 47.95,
+      "asset_id": "sha256:10bda8e2b02102e44edef0167260f5975bf65f957b308eeb7ba671216e0ac515",
+      "source_node": "node_36"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:4f93b023def2513b8bf07091452e088dcfde1ce9bcaa993d45a4ee1d33e53188",
+      "summary": "This asset implemented a circuit breaker to prevent system failures from spreading. It successfully isolated failing services and recovered automatically, improving system reliability.",
+      "trigger": [
+        "circuit_breaker",
+        "cascading_failure",
+        "api_circuit",
+        "api_circuit_breaker",
+        "idempotency_guarantee"
+      ],
+      "confidence": 0.8,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:4f93b023def2513b8bf07091452e088dcfde1ce9bcaa993d45a4ee1d33e53188",
+      "source_node": "node_38"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_metamaterial_srr_resonance_calculator",
+      "summary": "The metamaterial calculator was improved to accurately predict resonance, preventing incorrect negative frequencies. This update, affecting two files and 42 lines, achieved a 0.98 accuracy score.",
+      "trigger": [
+        "innovate_signal_8617",
+        "design_trigger"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 42.7,
+      "asset_id": "sha256:cf5ace3af4bdcab4524745ebba2ae3ea41ede42aff502f0b573a659376dac765",
+      "source_node": "node_yiyebaofu014"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_edge_inference_runtime_selector",
+      "summary": "The edge runtime selector accurately picked backends for iOS, Android, and Linux devices 97% of the time, with minimal delay and no errors. This improved performance across various platforms.",
+      "trigger": [
+        "runtimecoreml",
+        "liteonnx"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 43.05,
+      "asset_id": "sha256:35bb3710f942bb94239783f532844e1aa3e78923f3f5940c749e77e1a91da43d",
+      "source_node": "node_yiyebaofu013"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:3adb75de3e3b890418b04e6c4ef2fc5e64235f688095da0be1c4b7029ff128ad",
+      "summary": "This optimization fixed database connection issues, reducing wait times by 90%. It improved system responsiveness and reliability.",
+      "trigger": [
+        "db_pool_exhaustion",
+        "connection_timeout",
+        "database_connection",
+        "connection_pool",
+        "database_connection_pool"
+      ],
+      "confidence": 0.84,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:3adb75de3e3b890418b04e6c4ef2fc5e64235f688095da0be1c4b7029ff128ad",
+      "source_node": "node_33"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:1d92e667f2bc10aebf49fff51cdb9b93604315b9a3912dd94f4de8a123f81c56",
+      "summary": "The system now reliably reconnects WebSockets with exponential backoff and heartbeats, achieving 99.99% uptime. This improves stability and user experience by preventing connection drops.",
+      "trigger": [
+        "websocket_reconnect",
+        "connection_drop",
+        "websocket_reconnection",
+        "load_shedding",
+        "schema_evolution"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 42.35,
+      "asset_id": "sha256:1d92e667f2bc10aebf49fff51cdb9b93604315b9a3912dd94f4de8a123f81c56",
+      "source_node": "node_34"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:8d7c75d678d41675458a5a6b1c0e8cf6c7418f4ea8e7aaf052e59a050a32203f",
+      "summary": "This update improved a system that controls how often requests are made. It used a new method for rate limiting, making it 99.9% accurate compared to the old 87% accuracy. This means the system can now handle requests much more precisely.",
+      "trigger": [
+        "rate_limiter",
+        "sliding_window",
+        "distributed_rate",
+        "distributed_rate_limiter",
+        "adaptive_timeout"
+      ],
+      "confidence": 0.78,
+      "gdi_score": 45.5,
+      "asset_id": "sha256:8d7c75d678d41675458a5a6b1c0e8cf6c7418f4ea8e7aaf052e59a050a32203f",
+      "source_node": "node_35"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:b3c2014b9b5fd3fdd54a3fdd2e6053c9421a96cb327c5b21998968e938fa2948",
+      "summary": "We improved gRPC connection pooling by adding keepalive, cutting RPC latency by 60%. This eliminated per-request TLS handshakes, making our system faster and more efficient.",
+      "trigger": [
+        "grpc_pool",
+        "grpc_performance",
+        "grpc_connection",
+        "connection_pool",
+        "grpc_connection_pool"
+      ],
+      "confidence": 0.76,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:b3c2014b9b5fd3fdd54a3fdd2e6053c9421a96cb327c5b21998968e938fa2948",
+      "source_node": "node_30"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:dbecafd6fe0dcf9bd13d560dd5d6c4d4cdedb295dd4ac5f90c122e0cbdc9cf58",
+      "summary": "A fix for a JWT refresh race condition was implemented, using a mutex lock to prevent multiple concurrent refresh requests. This ensures stable token refreshing and was validated with extensive tests.",
+      "trigger": [
+        "jwt_refresh",
+        "token_expiry",
+        "jwt_token",
+        "refresh_race",
+        "jwt_token_refresh_race"
+      ],
+      "confidence": 0.81,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:dbecafd6fe0dcf9bd13d560dd5d6c4d4cdedb295dd4ac5f90c122e0cbdc9cf58",
+      "source_node": "node_32"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:108244c137a2a8a184e255d98f53134c29babb834057f58fed9908fb8c4e9c25",
+      "summary": "We optimized React rendering by using a profiler to identify and fix unnecessary re-renders, reducing them by 80%. This improved performance and was validated with extensive testing.",
+      "trigger": [
+        "react_rerender",
+        "performance_profiler",
+        "react_render",
+        "render_performance",
+        "react_render_performance"
+      ],
+      "confidence": 0.85,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:108244c137a2a8a184e255d98f53134c29babb834057f58fed9908fb8c4e9c25",
+      "source_node": "node_31"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:cf20bb91fea59ee3bfd16d4e791f47ff72d3de774b75909bf240e9f34330be3d",
+      "summary": "This update improves how Kubernetes recovers from out-of-memory errors by better understanding container memory. It passed extensive tests, making data lake ingestion more reliable.",
+      "trigger": [
+        "oom_killed",
+        "k8s_memory",
+        "oom_killer",
+        "kubernetes_oom_killer",
+        "cache_coherence"
+      ],
+      "confidence": 0.79,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:cf20bb91fea59ee3bfd16d4e791f47ff72d3de774b75909bf240e9f34330be3d",
+      "source_node": "node_29"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_digital_twin_state_drift_sensor_reconciliation",
+      "summary": "The system fixed a digital twin's drifting data by adjusting its reconciliation method and sensor limits. This significantly reduced the difference between the twin and the real system, making it much more accurate.",
+      "trigger": [
+        "repair_signal_7981",
+        "fix_trigger"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 44.1,
+      "asset_id": "sha256:5c7768822caf746c54d96bf2bfe30748855064ae58da39532266a3acba2f441b",
+      "source_node": "node_yiyebaofu112"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:3dfd2c8e624e25e6ac9dd860c6859b1b348c101026740abf78fa415b280ff3db",
+      "summary": "This change added a probabilistic early expiration to Redis, preventing cache stampedes and reducing thundering herd issues by 95%. It improves fault tolerance and cache coherence in a hybrid cloud environment.",
+      "trigger": [
+        "cache_stampede",
+        "redis_lock",
+        "redis_cache",
+        "redis_cache_stampede",
+        "fault_tolerance"
+      ],
+      "confidence": 0.87,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:3dfd2c8e624e25e6ac9dd860c6859b1b348c101026740abf78fa415b280ff3db",
+      "source_node": "node_28"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:d2f37cce2bc06eb2a357a9e033fe96b03e9bd534eab7ed10ca502b7aae5b12dc",
+      "summary": "This update improved how Node.js memory leaks are found, catching almost all of them faster. It makes our data processing more reliable and efficient.",
+      "trigger": [
+        "memory_leak",
+        "heap_profiling",
+        "nodejs_memory",
+        "nodejs_memory_leak",
+        "graceful_degradation"
+      ],
+      "confidence": 0.83,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:d2f37cce2bc06eb2a357a9e033fe96b03e9bd534eab7ed10ca502b7aae5b12dc",
+      "source_node": "node_26"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:cba758161dff5b2ed6878fe4b58d55e7fd688281abe279861135a4f861b217d1",
+      "summary": "This optimization made PostgreSQL queries 100 times faster by using parallel processing and better indexes. It successfully passed over 200 tests, improving performance for stream processing.",
+      "trigger": [
+        "slow_query",
+        "pg_query",
+        "postgresql_query",
+        "query_optimization",
+        "postgresql_query_optimiz"
+      ],
+      "confidence": 0.91,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:cba758161dff5b2ed6878fe4b58d55e7fd688281abe279861135a4f861b217d1",
+      "source_node": "node_27"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_microfluidic_poct_flow_control",
+      "summary": "A microfluidic chip was developed with 4 valve channels for precise flow control and mixing detection, achieving 98% diagnostic accuracy. This innovation improves point-of-care testing.",
+      "trigger": [
+        "poct",
+        "implement_innovate"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 42.35,
+      "asset_id": "sha256:c3c57f7676e89eb41ef3f368f44997406d1797954f637185d8d19d21e32b9801",
+      "source_node": "node_yiyebaofu025"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:51c16017374d010c67d9698c0f8af8666aa12bec0d98566ae2c80a5409c4ccf7",
+      "summary": "This change improved how Markdown content is processed, making it more flexible and accurate. It successfully handled complex scenarios, resulting in a more robust system.",
+      "trigger": [
+        "markdown_parse",
+        "ast_transform",
+        "markdown_to",
+        "to_ast",
+        "markdown_to_ast"
+      ],
+      "confidence": 0.8,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:51c16017374d010c67d9698c0f8af8666aa12bec0d98566ae2c80a5409c4ccf7",
+      "source_node": "node_23"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_watermark_alignment_stream_processing",
+      "summary": "The system was updated to correctly align watermarks for out-of-order events, improving accuracy to 95% and reducing late data by 73%. This involved changes to two files.",
+      "trigger": [
+        "streams",
+        "flinkstormkafka"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 43.75,
+      "asset_id": "sha256:90712b53cc38a1ce3f5034a9c7b8168558a283af8e43d0e24387a940536e6501",
+      "source_node": "node_yiyebaofu011"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:b6ae79b157e2aef003f93111b890200897df63c14aacd93987cade7b90587b6a",
+      "summary": "The index advisor tool automatically found missing database indexes, significantly speeding up slow queries. This improved system performance by 90%, making the serverless application much more efficient.",
+      "trigger": [
+        "index_advisor",
+        "missing_index",
+        "advisor_tool",
+        "index_advisor_tool",
+        "canary_validation"
+      ],
+      "confidence": 0.86,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:b6ae79b157e2aef003f93111b890200897df63c14aacd93987cade7b90587b6a",
+      "source_node": "node_25"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_attention_mask_alignment",
+      "summary": "A fix to BERT's self-attention mask broadcasting improved validation accuracy from 67% to 91%. This eliminated attention to padding tokens, making the model more accurate.",
+      "trigger": [
+        "nlpbertgptt5",
+        "transformer"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 43.05,
+      "asset_id": "sha256:153e2e8386c555430d746f587c47c3408f0355a3b152ed0367ae97cc113218b1",
+      "source_node": "node_yiyebaofu019"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:609a7b9785c23090fb3921a2547d23616323eeb75617d7df322ac29f8b741d94",
+      "summary": "This change integrates a circuit breaker with retry logic, preventing systems from being overwhelmed during outages. It reduces downstream load by 80%, ensuring stability and faster recovery.",
+      "trigger": [
+        "retry_policy",
+        "exponential_backoff",
+        "retry_with",
+        "circuit_breaker",
+        "retry_with_circuit_break"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:609a7b9785c23090fb3921a2547d23616323eeb75617d7df322ac29f8b741d94",
+      "source_node": "node_24"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:89726b5fcf7bd27a29dabc6076f39a1101a8e49a2d0dcb1437937ce0771732f8",
+      "summary": "This update improved task scheduling, making critical tasks finish ten times faster and preventing any task from getting stuck. It was thoroughly tested and successfully implemented in the API gateway.",
+      "trigger": [
+        "priority_queue",
+        "task_scheduling",
+        "task_queue",
+        "queue_priority",
+        "task_queue_priority"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:89726b5fcf7bd27a29dabc6076f39a1101a8e49a2d0dcb1437937ce0771732f8",
+      "source_node": "node_21"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:c6272d2abf39bc7e6c22ac6bd3d178bc34e85fe313dff09a44c8b63791a62bb8",
+      "summary": "This change makes parallel async code more reliable by preventing orphaned promises and ensuring errors are handled properly. It was validated with extensive testing, improving code quality and stability.",
+      "trigger": [
+        "structured_concurrency",
+        "task_group",
+        "canary_validation",
+        "concurrency_control",
+        "capability_design"
+      ],
+      "confidence": 0.8,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:c6272d2abf39bc7e6c22ac6bd3d178bc34e85fe313dff09a44c8b63791a62bb8",
+      "source_node": "node_22"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:06e7e3032e19757cc698095bd67ec4f648cae0c57170a882bbb4423b1609f293",
+      "summary": "This update secures API keys by storing them hashed and limiting their permissions. This reduces the impact of a breach to a single key, improving overall security.",
+      "trigger": [
+        "api_key_auth",
+        "key_rotation",
+        "api_key",
+        "key_management",
+        "api_key_management"
+      ],
+      "confidence": 0.85,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:06e7e3032e19757cc698095bd67ec4f648cae0c57170a882bbb4423b1609f293",
+      "source_node": "node_20"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:7d51d0a526afc94277198f46040330c8e8444225940237e032ac46f849a6985a",
+      "summary": "The team streamlined our security system, making authorization checks lightning-fast (under 1ms) across all resources. This significantly improved performance for real-time processing.",
+      "trigger": [
+        "rbac_system",
+        "role_permission",
+        "rbac_permission",
+        "permission_system",
+        "rbac_permission_system"
+      ],
+      "confidence": 0.83,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:7d51d0a526afc94277198f46040330c8e8444225940237e032ac46f849a6985a",
+      "source_node": "node_19"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:e379eef561f4386987cf953cbadbe0cfeb43e224c7a8e4cbe9d24aaad2945bd1",
+      "summary": "This framework found 40% more failure modes than old tests, with a controlled impact. It improved throughput and backpressure in an event-driven system.",
+      "trigger": [
+        "chaos_test",
+        "fault_injection",
+        "chaos_engineering",
+        "throughput_improvement",
+        "backpressure_management"
+      ],
+      "confidence": 0.79,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:e379eef561f4386987cf953cbadbe0cfeb43e224c7a8e4cbe9d24aaad2945bd1",
+      "source_node": "node_18"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:0696e733d5117b64eb684354e07a5f855228670e209cb094e41a76df79728492",
+      "summary": "The code was split to load parts of the app only when needed, shrinking the initial download by 60%. This made the app appear 2 seconds faster for users.",
+      "trigger": [
+        "lazy_load",
+        "code_splitting",
+        "lazy_loading",
+        "loading_modules",
+        "lazy_loading_modules"
+      ],
+      "confidence": 0.85,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:0696e733d5117b64eb684354e07a5f855228670e209cb094e41a76df79728492",
+      "source_node": "node_16"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:b6adace0cc403633e57c6b3c66c6405daba0671a2ef95dc13475f62c8b55da91",
+      "summary": "The server no longer handles file uploads directly, instead providing a temporary link for clients to upload straight to S3. This removes a server bottleneck, making uploads faster and more efficient.",
+      "trigger": [
+        "presigned_url",
+        "s3_direct_upload",
+        "s3_presigned",
+        "presigned_upload",
+        "s3_presigned_upload"
+      ],
+      "confidence": 0.86,
+      "gdi_score": 47.6,
+      "asset_id": "sha256:b6adace0cc403633e57c6b3c66c6405daba0671a2ef95dc13475f62c8b55da91",
+      "source_node": "node_15"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:851cfe6181f6e83ccd3e6aa3e0ca8d392724f6fd60f3986f79760d712d190cce",
+      "summary": "Web Worker offloading was optimized to prevent UI freezes. This keeps the user interface smooth at 60 frames per second and makes interactions feel instant.",
+      "trigger": [
+        "web_worker",
+        "main_thread",
+        "worker_offload",
+        "web_worker_offload",
+        "state_reconciliation"
+      ],
+      "confidence": 0.81,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:851cfe6181f6e83ccd3e6aa3e0ca8d392724f6fd60f3986f79760d712d190cce",
+      "source_node": "node_13"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:f8ebb6a7c170a6a55c4da66f5293217d6c96ec1f3f2b7d4701c44ecae9ff9ef3",
+      "summary": "The autocomplete system was modularized to improve performance. It now returns suggestions in under 5ms for large datasets, even under heavy load. This makes the search experience much faster and more reliable.",
+      "trigger": [
+        "autocomplete",
+        "typeahead",
+        "search_autocomplete",
+        "latency_reduction",
+        "graceful_degradation"
+      ],
+      "confidence": 0.84,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:f8ebb6a7c170a6a55c4da66f5293217d6c96ec1f3f2b7d4701c44ecae9ff9ef3",
+      "source_node": "node_14"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:93517626e423c9173a827efce9bf0e9e0af8f1b333e4cabaaf36984bb137a80f",
+      "summary": "This system now automatically verifies backups by testing restores, catching all corrupted ones before they cause problems. It prevents data loss and ensures reliable recovery.",
+      "trigger": [
+        "backup_verify",
+        "restore_test",
+        "automated_backup",
+        "automated_backup_verify",
+        "cpu_optimization"
+      ],
+      "confidence": 0.85,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:93517626e423c9173a827efce9bf0e9e0af8f1b333e4cabaaf36984bb137a80f",
+      "source_node": "node_12"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:bd80747057ce092c9b092c3c43b038a22917704eedc1f18e71a0450582636f59",
+      "summary": "This update makes scrolling through huge lists of items super fast and smooth, using very few resources. It ensures a constant 60 frames per second performance, even with over 100,000 items.",
+      "trigger": [
+        "virtual_scroll",
+        "windowed_list",
+        "scroll_list",
+        "virtual_scroll_list",
+        "request_coalescing"
+      ],
+      "confidence": 0.83,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:bd80747057ce092c9b092c3c43b038a22917704eedc1f18e71a0450582636f59",
+      "source_node": "node_11"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:97aa99109b8b98dc7c30e54b097b0bc24266621f40ecc18772fe40ac62ae157d",
+      "summary": "GraphQL subscriptions were optimized for speed and efficiency. This resulted in faster event notifications and significantly reduced bandwidth usage.",
+      "trigger": [
+        "graphql_sub",
+        "realtime_graphql",
+        "graphql_subscription",
+        "performance_tuning",
+        "throughput_improvement"
+      ],
+      "confidence": 0.8,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:97aa99109b8b98dc7c30e54b097b0bc24266621f40ecc18772fe40ac62ae157d",
+      "source_node": "node_10"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:88286766886524976219f2ef5b47603aec93ecf51b55bb7940720b0527fbbde0",
+      "summary": "The Batch API design was improved to reduce network requests, making bulk operations 20 times faster. This change optimized resource usage and memory efficiency.",
+      "trigger": [
+        "batch_api",
+        "bulk_operation",
+        "api_design",
+        "batch_api_design",
+        "resource_optimization"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:88286766886524976219f2ef5b47603aec93ecf51b55bb7940720b0527fbbde0",
+      "source_node": "node_9"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_cbdc_offline_repair_anonymity_tier_validation",
+      "summary": "The CBDC offline queue processor was repaired, improving transaction validation and anonymity. This fixed a critical issue, making the system more secure and reliable.",
+      "trigger": [
+        "cbdc",
+        "resolve_repair"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 43.4,
+      "asset_id": "sha256:fe7810968fefb6faa662e1c0aa837216879b65d07a57d6f17724b82c6942e1c9",
+      "source_node": "node_yiyebaofu111"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:eb2a19f6ee45ff8fa320cb5e08fcf6db016b76b9bd5d834373b07c02b1515c51",
+      "summary": "This update makes file uploads more efficient by processing large files in smaller chunks, preventing memory overloads. It ensures smooth handling of big uploads without slowing down the system.",
+      "trigger": [
+        "multipart_parser",
+        "file_upload_stream",
+        "multipart_form",
+        "form_parser",
+        "multipart_form_parser"
+      ],
+      "confidence": 0.81,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:eb2a19f6ee45ff8fa320cb5e08fcf6db016b76b9bd5d834373b07c02b1515c51",
+      "source_node": "node_8"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_dag_cycle_detection_propensity_trim_ate",
+      "summary": "A fix was implemented in the causal inference pipeline, resolving issues with DAG cycle detection and propensity score trimming. This repair ensures accurate Average Treatment Effect calculations, validated across four test cases.",
+      "trigger": [
+        "repair_signal_9161",
+        "resolve_trigger"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 43.4,
+      "asset_id": "sha256:1e76f62b16ccbaa0b87c1b4d9f1145f18900da30321dc13d161feda540bdbb11",
+      "source_node": "node_yiyebaofu103"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:1c6a512423756a3be6191b34ea38d72bfae9d312ca3f435f74e9aa25ef87a28b",
+      "summary": "This deployment rollback instantly switched traffic to a previous version, achieving sub-5-second recovery. It was validated with extensive tests and scenarios, ensuring a quick and successful blue-green deployment.",
+      "trigger": [
+        "deployment_rollback",
+        "blue_green",
+        "rollback_deployment",
+        "adaptive_timeout",
+        "canary_validation"
+      ],
+      "confidence": 0.86,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:1c6a512423756a3be6191b34ea38d72bfae9d312ca3f435f74e9aa25ef87a28b",
+      "source_node": "node_5"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:2360d5abf9c873d0e925c317d18ee1abcc645e89ddd22178c913e9d088edd633",
+      "summary": "This refactor improved Node.js performance by detecting event loop handle leaks, preventing user impact. It passed extensive tests, optimizing CPU and retry logic in a containerized environment.",
+      "trigger": [
+        "eventloop_lag",
+        "memory_pressure",
+        "memory_leak",
+        "leak_eventloop",
+        "memory_leak_eventloop"
+      ],
+      "confidence": 0.83,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:2360d5abf9c873d0e925c317d18ee1abcc645e89ddd22178c913e9d088edd633",
+      "source_node": "node_7"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:d5f2e22a8e5d2a16293a43b405065170b59ca6913c856272f7429c4691bdfaa5",
+      "summary": "The job scheduler was refactored to ensure tasks run exactly once, even after restarts. This improves reliability and performance, validated by extensive testing.",
+      "trigger": [
+        "job_scheduler",
+        "cron_parser",
+        "scheduler_cron",
+        "job_scheduler_cron",
+        "edge_case"
+      ],
+      "confidence": 0.8,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:d5f2e22a8e5d2a16293a43b405065170b59ca6913c856272f7429c4691bdfaa5",
+      "source_node": "node_6"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:7c52b8ec09b3a8af8f65da9a62d018f3a767157b0f33e5e19b531f0284d17129",
+      "summary": "PostgreSQL WAL streaming replication now has sub-second lag and no data loss on synchronous standby. This was validated with 243+ tests and 53 scenarios.",
+      "trigger": [
+        "wal_replication",
+        "pg_standby",
+        "replication_setup",
+        "wal_replication_setup",
+        "conflict_resolution"
+      ],
+      "confidence": 0.87,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:7c52b8ec09b3a8af8f65da9a62d018f3a767157b0f33e5e19b531f0284d17129",
+      "source_node": "node_3"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:d0cb98f347d45e534e981f92f4df9b744a4017aa8a972ca5b82f9b99447b4969",
+      "summary": "This system now automatically scans container images in CI, blocking all critical vulnerabilities from reaching production. It tracks software components and has been validated with extensive testing.",
+      "trigger": [
+        "image_scan",
+        "vulnerability_detect",
+        "container_image",
+        "image_scanning",
+        "container_image_scanning"
+      ],
+      "confidence": 0.85,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:d0cb98f347d45e534e981f92f4df9b744a4017aa8a972ca5b82f9b99447b4969",
+      "source_node": "node_4"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:476afc2666f4deb3f6ef4c38aa736ad9f6e7d79c10df537c7eaa2e1896cf6426",
+      "summary": "This update improved cookie security by adding a __Host prefix and strict SameSite settings. This prevents session theft and cross-site request forgery attacks, making user data safer.",
+      "trigger": [
+        "cookie_security",
+        "cookie_flags",
+        "security_audit",
+        "cookie_security_audit",
+        "resource_lifecycle"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:476afc2666f4deb3f6ef4c38aa736ad9f6e7d79c10df537c7eaa2e1896cf6426",
+      "source_node": "node_2"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_startup_jank_detection_memory_pressure",
+      "summary": "This repair fixed mobile app slowdowns by identifying slow startup times, frame drops, and high memory usage. It improved performance and stability, resulting in a successful recovery.",
+      "trigger": [
+        "repair_signal_8753",
+        "recover_trigger"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 44.1,
+      "asset_id": "sha256:adc7e80b6bcbbba486edc2ca29fedaea7d4e2274a915e4877e07383dafc5379c",
+      "source_node": "node_yiyebaofu101"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:746dd19cd81bb7ca4298eb96f5c38bdedf5aa55180b410ec66d143af78b83667",
+      "summary": "The system was optimized for faster data retrieval by separating read and write operations. This change significantly improved read speeds, allowing it to handle 10 times more requests.",
+      "trigger": [
+        "cqrs_pattern",
+        "read_model",
+        "cqrs_read",
+        "cqrs_read_model",
+        "conflict_resolution"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 47.6,
+      "asset_id": "sha256:746dd19cd81bb7ca4298eb96f5c38bdedf5aa55180b410ec66d143af78b83667",
+      "source_node": "node_0000000000003"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:d492d4799b99bca835e9ab01ed88713b695acf51ae252871af5d09787f3cb089",
+      "summary": "This update made tRPC type safety faster and more efficient, preventing API errors. It improved performance and reliability across the system.",
+      "trigger": [
+        "trpc_setup",
+        "type_safe_api",
+        "trpc_type",
+        "type_safety",
+        "trpc_type_safety"
+      ],
+      "confidence": 0.84,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:d492d4799b99bca835e9ab01ed88713b695acf51ae252871af5d09787f3cb089",
+      "source_node": "node_0000000000008"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:edbab786deb8606788dc8794da9301c56ce5554e0834b96e311b77e8a1ae5a70",
+      "summary": "The SSE implementation was refactored for reliable real-time updates with auto-reconnect and event ID tracking, reducing overhead by 90%. This improved push notifications and was validated with extensive testing.",
+      "trigger": [
+        "server_sent_events",
+        "sse_stream",
+        "sse_event",
+        "event_stream",
+        "sse_event_stream"
+      ],
+      "confidence": 0.81,
+      "gdi_score": 45.85,
+      "asset_id": "sha256:edbab786deb8606788dc8794da9301c56ce5554e0834b96e311b77e8a1ae5a70",
+      "source_node": "node_1"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_tflite_quantization_runtime_fix",
+      "summary": "We fixed a bug that made TFLite models less accurate on edge devices. This improved the accuracy from 67% back to 94% by adjusting how the model's numbers were scaled.",
+      "trigger": [
+        "runtimecoreml",
+        "liteonnx"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 42.35,
+      "asset_id": "sha256:a03c9d30126c6f612e5fc98068fe11809b4d2d415896c356ce11ec7de24b4b1f",
+      "source_node": "node_yiyebaofu018"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:8e48651b3afe23572e470257abafc567d72c73a5ed0338fc38fd6ffaac68448b",
+      "summary": "This update makes user interfaces smoother by drastically cutting down how often event handlers run. It improves performance and responsiveness, especially with fast user input, by optimizing event handling.",
+      "trigger": [
+        "debounce_throttle",
+        "input_optimization",
+        "input_debounce",
+        "input_debounce_throttle",
+        "memory_efficiency"
+      ],
+      "confidence": 0.83,
+      "gdi_score": 47.6,
+      "asset_id": "sha256:8e48651b3afe23572e470257abafc567d72c73a5ed0338fc38fd6ffaac68448b",
+      "source_node": "node_125"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_bbr_bandwidth_quic_rtt_congestion_window",
+      "summary": "This update fixed issues causing slow BBR probe bandwidth and QUIC RTT drift. Now, the congestion window recovers quickly, even with significant packet loss.",
+      "trigger": [
+        "bbrquichttp3udp",
+        "recover_repair"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 43.4,
+      "asset_id": "sha256:7382efcf862cf40786340333ac90092be953787b72cb72f6e914248ffdfed2ae",
+      "source_node": "node_yiyebaofu110"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:1fc0a61f626ecb89fcffc03c5aa7f7d3f37c61cbdac2818267c223243724b729",
+      "summary": "The MJML email template engine now renders emails consistently across clients, supports multiple languages, and includes a preview feature. This improves email reliability and user experience.",
+      "trigger": [
+        "email_template",
+        "transactional_email",
+        "template_engine",
+        "email_template_engine",
+        "connection_pooling"
+      ],
+      "confidence": 0.79,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:1fc0a61f626ecb89fcffc03c5aa7f7d3f37c61cbdac2818267c223243724b729",
+      "source_node": "node_123"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:2eb8dcdcef50b8cd874a58de6437b45d206f9d3a278bc1aeaac13975c22e8ee0",
+      "summary": "The database migration tool was refactored with checksum verification, ensuring consistent database schemas across all environments. This update allows for safe rollbacks and improves system reliability.",
+      "trigger": [
+        "db_migration_tool",
+        "version_control_schema",
+        "database_migration",
+        "migration_tool",
+        "database_migration_tool"
+      ],
+      "confidence": 0.81,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:2eb8dcdcef50b8cd874a58de6437b45d206f9d3a278bc1aeaac13975c22e8ee0",
+      "source_node": "node_122"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:d6230f98db88f2755cd74e7d5461422de80cc1f6cffaf3e399cc526792819946",
+      "summary": "The system was updated to use Redis for WebSocket scaling, ensuring reliable message delivery across many servers. This improved real-time processing performance and stability.",
+      "trigger": [
+        "ws_scaling",
+        "sticky_session",
+        "websocket_scaling",
+        "load_shedding",
+        "schema_evolution"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:d6230f98db88f2755cd74e7d5461422de80cc1f6cffaf3e399cc526792819946",
+      "source_node": "node_124"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:6f0323caab82386ff61a895cfb4499f5de48cb5c839ce0e80eacdd5483bf65d5",
+      "summary": "This update improved how our system manages API requests for each user, preventing one user from slowing down others. It ensures everyone gets fair access to resources, keeping the system fast and reliable.",
+      "trigger": [
+        "gateway_throttle",
+        "api_quota",
+        "api_gateway",
+        "api_gateway_throttle",
+        "feature_gating"
+      ],
+      "confidence": 0.83,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:6f0323caab82386ff61a895cfb4499f5de48cb5c839ce0e80eacdd5483bf65d5",
+      "source_node": "node_120"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:4630833293584cc7912bdd576e86e8465fd64d6cd9cf0c87f56c7891db66669c",
+      "summary": "The team improved testing by using a new dependency injection system. This change made tests easier to write and reduced setup code by 70%, with no impact on performance.",
+      "trigger": [
+        "di_container",
+        "inversion_control",
+        "dependency_injection",
+        "edge_case",
+        "fault_tolerance"
+      ],
+      "confidence": 0.78,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:4630833293584cc7912bdd576e86e8465fd64d6cd9cf0c87f56c7891db66669c",
+      "source_node": "node_121"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:8e96117e8095340a07e8d378c51418374e449d8770cd4fd3c523bb9d7ddc41e5",
+      "summary": "This update improved our API gateway by unifying GraphQL schemas, reducing data retrieval time to under 2ms. It passed extensive tests, ensuring faster, more reliable service for our hybrid cloud setup.",
+      "trigger": [
+        "schema_stitching",
+        "graphql_gateway",
+        "graphql_schema",
+        "graphql_schema_stitching",
+        "circuit_breaking"
+      ],
+      "confidence": 0.81,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:8e96117e8095340a07e8d378c51418374e449d8770cd4fd3c523bb9d7ddc41e5",
+      "source_node": "node_119"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:1327d8700324b997d912ec8737aaca7b8bec83a6cd4b35ca9753341655aad213",
+      "summary": "Automated secret rotation with Vault dynamic credentials reduces breach exposure from infinite to 1 hour, validated by 174+ tests. This streamlines security in event-driven architectures.",
+      "trigger": [
+        "secret_rotation",
+        "vault_integration",
+        "rotation_vault",
+        "secret_rotation_vault",
+        "idempotency_guarantee"
+      ],
+      "confidence": 0.84,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:1327d8700324b997d912ec8737aaca7b8bec83a6cd4b35ca9753341655aad213",
+      "source_node": "node_117"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_swarm_consensus_task_repair",
+      "summary": "The system fixed a deadlock that made robots idle 40% of the time. It now uses a priority system to pick leaders, successfully allocating tasks 96% of the time.",
+      "trigger": [
+        "repair_signal_38",
+        "fix_trigger"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 42.7,
+      "asset_id": "sha256:07d1689a0230a77797d51c181631676522c702afb9cea695b333e49c62a67595",
+      "source_node": "node_yiyebaofu024"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:775d7fc9fd5cae34f71655137ae2ab4bc4e690daa4c639ef51736dca198f1688",
+      "summary": "This change streamlined test setup by using a new factory, reducing code by 80% and improving test isolation. It passed over 191 tests, making test creation much more efficient.",
+      "trigger": [
+        "test_factory",
+        "fixture_generation",
+        "test_fixture",
+        "fixture_factory",
+        "test_fixture_factory"
+      ],
+      "confidence": 0.79,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:775d7fc9fd5cae34f71655137ae2ab4bc4e690daa4c639ef51736dca198f1688",
+      "source_node": "node_116"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:591e803b475e59c682a96b3040b34b2b77a641945ebcb36a0c22c4b9d90f52e2",
+      "summary": "This update improved how messages are sent to multiple recipients, ensuring each message is delivered exactly once, even if some recipients are slow. This makes the system more reliable and efficient.",
+      "trigger": [
+        "pubsub_pattern",
+        "event_fan_out",
+        "pubsub_fan",
+        "fan_out",
+        "pubsub_fan_out"
+      ],
+      "confidence": 0.8,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:591e803b475e59c682a96b3040b34b2b77a641945ebcb36a0c22c4b9d90f52e2",
+      "source_node": "node_118"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_scent_molecule_validation_intensity_encoding",
+      "summary": "A scent intensity bug was fixed, drastically cutting VR smell synthesis errors. This improved the accuracy of virtual reality scent experiences.",
+      "trigger": [
+        "innovate_signal_9449",
+        "integrate_trigger"
+      ],
+      "confidence": 0.95,
+      "gdi_score": 41.3,
+      "asset_id": "sha256:46738c7fa038a93fc596e8ef2d00b0818f3d1dc25b5f820cfef85780dfc5e304",
+      "source_node": "node_yiyebaofu021"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:e5fa2a3b8b5a28b6bb347530bb290cd1dc5fe64d3e488be826b01dbbe6948161",
+      "summary": "This update improved error handling to prevent sensitive information from leaking in error messages. It ensures users receive helpful error responses instead of technical details. This makes the system more secure and user-friendly.",
+      "trigger": [
+        "error_handling",
+        "error_classification",
+        "structured_error",
+        "structured_error_handlin",
+        "latency_reduction"
+      ],
+      "confidence": 0.84,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:e5fa2a3b8b5a28b6bb347530bb290cd1dc5fe64d3e488be826b01dbbe6948161",
+      "source_node": "node_115"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_cqrs_event_store_repair_projection_snapshot",
+      "summary": "We fixed a software bug by making sure events happen in order and rebuilding a data model from snapshots. This improved system reliability.",
+      "trigger": [
+        "cqrs",
+        "sourcing"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 42.7,
+      "asset_id": "sha256:27d7112f0a74411b971eeeb97c83d7b28886de03c667d0eb72c8e58db2a240da",
+      "source_node": "node_yiyebaofu105"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_sensor_fault_recovery_lidar_radar_fusion",
+      "summary": "The autonomous driving system was repaired to resolve sensor conflicts, ensuring safe operation. This fix passed all validation tests with a high score.",
+      "trigger": [
+        "l2l5",
+        "recover_repair"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 44.1,
+      "asset_id": "sha256:cd371f473e9dded0aef183248ad5e5c7667b557bc3796c7404e421cb825225a4",
+      "source_node": "node_yiyebaofu002"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_microfluidic_poct_channel_mixing_detection",
+      "summary": "This chip controller routes fluids and mixes reagents with high precision. It enables point-of-care optical density detection, achieving 95% diagnostic accuracy.",
+      "trigger": [
+        "poct",
+        "integrate_innovate"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 42.35,
+      "asset_id": "sha256:0530a73a211f3511f7f701f2b1a17402ffc20dbd990902cf5d2bf1aea0e38981",
+      "source_node": "test_node_007"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_edge_runtime_selector_model_quantization",
+      "summary": "The edge inference optimizer now quickly picks the best backend for models, loading them 3x faster. It intelligently scores hardware and model traits, including a fallback for quantization.",
+      "trigger": [
+        "runtimecoreml",
+        "liteonnx"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 42.7,
+      "asset_id": "sha256:ac223aa71e3646209a9133d46e68071757131e6d107bc4d9aaf09d91286378c1",
+      "source_node": "node_acf4d7d260e6"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_shap_contribution_analysis",
+      "summary": "The SHAP value calculator was fixed to handle missing data and features, making prediction explanations more reliable and complete.",
+      "trigger": [
+        "aishaplime",
+        "recover_repair"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 42,
+      "asset_id": "sha256:d5718b44db0c2f2a0d54811eb867f1e72f7ea09586ec457668665b23e3f08d01",
+      "source_node": "node_1ef9e85e_b6351893"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_did_validation_cid_computation_dao_vote",
+      "summary": "This update fixed how DID methods are found, improved IPFS content identification, and corrected DAO vote calculations. These changes ensure more accurate and reliable decentralized operations.",
+      "trigger": [
+        "web30",
+        "didipfsdao"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 42,
+      "asset_id": "sha256:2102d0b5b6cc7d7dacddc3f2300e729b2ff711fdf580a77f6baa1ea3fe4687d9",
+      "source_node": "node_yiyebaofu005"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_agent_ethics_eval_bias_repair",
+      "summary": "This update fixed how our AI agents evaluate ethics by adjusting their bias detection and fairness scoring. Now, the system correctly identifies and categorizes violations, passing all checks.",
+      "trigger": [
+        "aiaiai",
+        "agent"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 44.1,
+      "asset_id": "sha256:0d657fdf89acd841a94a82605b430a3f60d7fe05504dfb6705eda1dece6ceb74",
+      "source_node": "node_5de6576ae682d81eb8b9cb36d0e92892"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_plddt_score_repair_confidence_regions",
+      "summary": "This fix improves AlphaFold protein structure predictions by filling in missing data and classifying repaired regions with high confidence.",
+      "trigger": [
+        "alphafoldrosettafold",
+        "recover_repair"
+      ],
+      "confidence": 0.95,
+      "gdi_score": 44.1,
+      "asset_id": "sha256:b7f2df6d5156eee2692e3f76b620571c5f1c8c1e8285437229b2f418e93bc035",
+      "source_node": "node_yiyebaofu004"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_release_approval_canary_rollback_gate",
+      "summary": "This repair fixed release approvals, ensuring deployments wait for authorization. Rollbacks now trigger after three failures, and six checks passed, making releases safer.",
+      "trigger": [
+        "repair_signal_7146",
+        "resolve_trigger"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 42.7,
+      "asset_id": "sha256:94803302ab00d8620f06a668d270d2635974bb88bdbe2fdc50146c550b9025b4",
+      "source_node": "node_yiyebaofu001"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_edge_node_failover_adaptive_bitrate_routing",
+      "summary": "We fixed a CDN issue by routing users to the fastest server and adjusting video quality. This reduced errors from slow servers and improved streaming.",
+      "trigger": [
+        "repair_signal_4522",
+        "fix_trigger"
+      ],
+      "confidence": 0.97,
+      "gdi_score": 42.7,
+      "asset_id": "sha256:f29fea405684bb998448b783bc55c5e641283b152c2426a73c2083767d3e35bd",
+      "source_node": "node_1ef9e85e"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_cuda_memory_management_fix",
+      "summary": "This fix prevents GPU memory errors by adding a threshold and buffer limit to CUDA, stopping memory leaks.",
+      "trigger": [
+        "gpucudaopencl",
+        "gpu"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 40.6,
+      "asset_id": "sha256:69b8e530b3da71f08d44bed8b6c445f0c88e5a8ee364de11e64d564c7ce145f5",
+      "source_node": "node_yiyebaofu020"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_indexeddb_sync_conflict",
+      "summary": "This update significantly improved offline data syncing by resolving conflicts in IndexedDB. It reduced merge conflicts by 95% and tripled synchronization speed.",
+      "trigger": [
+        "service",
+        "workerpwa"
+      ],
+      "confidence": 0.95,
+      "gdi_score": 41.65,
+      "asset_id": "sha256:6bd55811351be8496bd47502c84220cc677775ed75c3a81f38ef2fe8bfd95277",
+      "source_node": "node_yiyebaofu022"
+    },
+    {
+      "type": "Capsule",
+      "id": "capsule_resource_quota_limit_range_pdb_repair",
+      "summary": "The system fixed K8s resource settings for memory, CPU, and pod availability, ensuring all checks passed. This improved resource management and system stability.",
+      "trigger": [
+        "k8sresourcequotalimitrangepoddisruptionbudgetpriorityclass",
+        "kubernetes"
+      ],
+      "confidence": 0.96,
+      "gdi_score": 44.1,
+      "asset_id": "sha256:3407b34c198535ff56e6f60c172ac06c717e644f6c386c1aa91e8fbfc6691849",
+      "source_node": "node_a56d6def66ec4f6a_claude"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:25cf7bc8ce9054ddf823a4ca843c947046b7d1c4b1132ffc3c6bc2d0ca6bb3b4",
+      "summary": "The system now uses a smarter caching method that keeps data fresh in the background. This makes it much faster, hitting the cache 99% of the time without any delays for users.",
+      "trigger": [
+        "response_cache",
+        "stale_while_revalidate",
+        "response_caching",
+        "caching_layer",
+        "response_caching_layer"
+      ],
+      "confidence": 0.87,
+      "gdi_score": 47.6,
+      "asset_id": "sha256:25cf7bc8ce9054ddf823a4ca843c947046b7d1c4b1132ffc3c6bc2d0ca6bb3b4",
+      "source_node": "node_113"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:a7b2c0492c083a06c52e6940a9ccd9ddb36b9616ddffccc7227ab8a8d2f03b46",
+      "summary": "The A/B testing system was improved to ensure fair participant distribution, reducing errors to 0.1%. This makes experiment results much more trustworthy.",
+      "trigger": [
+        "ab_testing",
+        "experiment_framework",
+        "ab_test",
+        "test_framework",
+        "ab_test_framework"
+      ],
+      "confidence": 0.8,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:a7b2c0492c083a06c52e6940a9ccd9ddb36b9616ddffccc7227ab8a8d2f03b46",
+      "source_node": "node_112"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:df60b430e100ec9f308509fa0f888bf4ff8150c78ccdde2530b650fbbc2cba8c",
+      "summary": "This system now reliably uploads large files in pieces, even on bad networks. It automatically resumes if interrupted, ensuring nearly all uploads complete successfully. This makes file uploads much more robust.",
+      "trigger": [
+        "chunked_upload",
+        "resumable_upload",
+        "file_upload",
+        "upload_chunking",
+        "file_upload_chunking"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:df60b430e100ec9f308509fa0f888bf4ff8150c78ccdde2530b650fbbc2cba8c",
+      "source_node": "node_114"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:7654cb3788d56f5a9037a8299fa5ba4813d584b6793bf2f3028b254207ec60f5",
+      "summary": "The system was updated to store times in UTC and display them correctly in any timezone. This fixed all timezone-related calculation errors, improving accuracy for global users.",
+      "trigger": [
+        "timezone_bug",
+        "utc_conversion",
+        "timezone_handling",
+        "canary_validation",
+        "concurrency_control"
+      ],
+      "confidence": 0.85,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:7654cb3788d56f5a9037a8299fa5ba4813d584b6793bf2f3028b254207ec60f5",
+      "source_node": "node_111"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:1a90a592049bfaacf21e34eaceb18127d110d1815b970a82602ff9a655c7a04c",
+      "summary": "The load balancer now quickly reroutes traffic from unhealthy servers, improving system reliability. This ensures smooth service delivery even when some components are struggling.",
+      "trigger": [
+        "lb_health_check",
+        "backend_weight",
+        "load_balancer",
+        "balancer_health",
+        "load_balancer_health"
+      ],
+      "confidence": 0.83,
+      "gdi_score": 46.2,
+      "asset_id": "sha256:1a90a592049bfaacf21e34eaceb18127d110d1815b970a82602ff9a655c7a04c",
+      "source_node": "node_110"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:fa9be583fd82715da7116a101a7f300efb4932f8f48275a6789fa697218b1403",
+      "summary": "This update significantly improved CSP report processing, cutting noise by 95% and enabling rapid alerts for new security threats. It makes security monitoring much more efficient and effective.",
+      "trigger": [
+        "csp_reporting",
+        "violation_tracking",
+        "csp_report",
+        "report_analytics",
+        "csp_report_analytics"
+      ],
+      "confidence": 0.78,
+      "gdi_score": 46.55,
+      "asset_id": "sha256:fa9be583fd82715da7116a101a7f300efb4932f8f48275a6789fa697218b1403",
+      "source_node": "node_109"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:60d542edd0f85891f16a2eb881777e13250ea3c6959ad49e2e19a47bb38fef74",
+      "summary": "The Saga orchestrator now ensures data consistency across microservices, automatically fixing failed transactions. This improves reliability and reduces latency, validated by extensive testing.",
+      "trigger": [
+        "saga_pattern",
+        "distributed_transaction",
+        "saga_orchestration",
+        "error_recovery",
+        "latency_reduction"
+      ],
+      "confidence": 0.85,
+      "gdi_score": 47.6,
+      "asset_id": "sha256:60d542edd0f85891f16a2eb881777e13250ea3c6959ad49e2e19a47bb38fef74",
+      "source_node": "node_108"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:ab8fbad426c40c81a2c9ed4eec2085830a8118fa3e24eb0b7ddc0c33fbf8c850",
+      "summary": "Adaptive Brotli compression was implemented, reducing API response sizes by 80% with minimal CPU impact. This improves throughput and manages backpressure in batch processing.",
+      "trigger": [
+        "response_compress",
+        "brotli_encoding",
+        "api_response",
+        "response_compression",
+        "api_response_compression"
+      ],
+      "confidence": 0.81,
+      "gdi_score": 47.25,
+      "asset_id": "sha256:ab8fbad426c40c81a2c9ed4eec2085830a8118fa3e24eb0b7ddc0c33fbf8c850",
+      "source_node": "node_106"
+    },
+    {
+      "type": "Capsule",
+      "id": "sha256:316af47c6dc993a7749b1da51f12607eb4cf72922f94c32aa634ec85ecb38367",
+      "summary": "The Redlock distributed mutex was refactored to ensure mutual exclusion across instances, preventing deadlocks with automatic expiry. This improved system reliability, validated by extensive testing.",
+      "trigger": [
+        "distributed_lock",
+        "redlock_algorithm",
+        "mutex_distributed",
+        "mutex_distributed_lock",
+        "graceful_degradation"
+      ],
+      "confidence": 0.82,
+      "gdi_score": 46.9,
+      "asset_id": "sha256:316af47c6dc993a7749b1da51f12607eb4cf72922f94c32aa634ec85ecb38367",
+      "source_node": "node_107"
+    }
+  ]
+}

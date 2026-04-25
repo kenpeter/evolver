@@ -3,199 +3,1513 @@
   "genes": [
     {
       "type": "Gene",
-      "id": "gene_gep_repair_from_errors",
-      "category": "repair",
-      "signals_match": [
-        "error",
-        "exception",
-        "failed",
-        "unstable"
-      ],
-      "preconditions": [
-        "signals contains error-related indicators"
-      ],
-      "strategy": [
-        "Extract structured signals from logs and user instructions",
-        "Select an existing Gene by signals match (no improvisation)",
-        "Estimate blast radius (files, lines) before editing",
-        "Apply smallest reversible patch",
-        "Validate using declared validation steps; rollback on failure",
-        "Solidify knowledge: append EvolutionEvent, update Gene/Capsule store"
-      ],
-      "constraints": {
-        "max_files": 20,
-        "forbidden_paths": [
-          ".git",
-          "node_modules"
-        ]
-      },
-      "validation": [
-        "node scripts/validate-modules.js ./src/evolve ./src/gep/solidify ./src/gep/policyCheck ./src/gep/selector ./src/gep/memoryGraph ./src/gep/assetStore",
-        "node scripts/validate-suite.js"
-      ]
-    },
-    {
-      "type": "Gene",
-      "id": "gene_gep_optimize_prompt_and_assets",
+      "id": "gene_lambda_cold_start",
+      "summary": "This gene reduces AWS Lambda cold start delays by using pre-allocated resources and optimized code. It activates when cold starts occur, strategically analyzing and optimizing code for multi-tenant systems.",
       "category": "optimize",
       "signals_match": [
-        "protocol",
-        "gep",
-        "prompt",
-        "audit",
-        "reusable"
+        "cold_start",
+        "lambda_latency",
+        "lambda_cold",
+        "lambda_cold_start",
+        "concurrency_control"
       ],
-      "preconditions": [
-        "need stricter, auditable evolution protocol outputs"
-      ],
-      "strategy": [
-        "Extract signals and determine selection rationale via Selector JSON",
-        "Prefer reusing existing Gene/Capsule; only create if no match exists",
-        "Refactor prompt assembly to embed assets (genes, capsules, parent event)",
-        "Reduce noise and ambiguity; enforce strict output schema",
-        "Validate by running node index.js run and ensuring no runtime errors",
-        "Solidify: record EvolutionEvent, update Gene definitions, create Capsule on success"
-      ],
-      "constraints": {
-        "max_files": 20,
-        "forbidden_paths": [
-          ".git",
-          "node_modules"
-        ]
-      },
-      "validation": [
-        "node scripts/validate-modules.js ./src/evolve ./src/gep/prompt ./src/gep/contentHash ./src/gep/skillDistiller",
-        "node scripts/validate-suite.js"
-      ]
+      "gdi_score": 36.4,
+      "asset_id": "sha256:27abd41877e32aada163981002f96069528bba5b82a9562177240ffe46e8cbc7",
+      "source_node": "node_49"
     },
     {
       "type": "Gene",
-      "id": "gene_gep_innovate_from_opportunity",
-      "category": "innovate",
-      "signals_match": [
-        "user_feature_request",
-        "user_improvement_suggestion",
-        "perf_bottleneck",
-        "capability_gap",
-        "stable_success_plateau",
-        "external_opportunity",
-        "bounty_task"
-      ],
-      "preconditions": [
-        "at least one opportunity signal is present",
-        "no active log_error signals (stability first)"
-      ],
-      "strategy": [
-        "Extract opportunity signals and identify the specific user need or system gap",
-        "Search existing Genes and Capsules for partial matches (avoid reinventing)",
-        "Design a minimal, testable implementation plan (prefer small increments)",
-        "Estimate blast radius; innovate changes may touch more files but must stay within constraints",
-        "Implement the change with clear validation criteria",
-        "Validate using declared validation steps; rollback on failure",
-        "Solidify: record EvolutionEvent with intent=innovate, create new Gene if pattern is novel, create Capsule on success"
-      ],
-      "constraints": {
-        "max_files": 25,
-        "forbidden_paths": [
-          ".git",
-          "node_modules"
-        ]
-      },
-      "validation": [
-        "node scripts/validate-modules.js ./src/evolve ./src/gep/solidify ./src/gep/policyCheck ./src/gep/mutation ./src/gep/personality",
-        "node scripts/validate-suite.js"
-      ]
-    },
-    {
-      "type": "Gene",
-      "id": "gene_gep_optimize_tool_usage",
-      "summary": "Optimize tool execution patterns by reducing redundant exec calls, improving tool selection strategy, and enforcing tool-use constraints to prevent bypass.",
+      "id": "gene_qubo_matrix_repair_qaoa_vqe",
+      "summary": "This gene fixes problems in quantum optimization math. It activates when the math is broken, cleaning up tiny errors to make sure the quantum computer can find the best solution.",
       "category": "optimize",
       "signals_match": [
-        "high_tool_usage:exec",
-        "repeated_tool_usage:exec",
-        "tool_bypass",
-        "tool_loop",
-        "high_tool_usage"
+        "qaoavqetspqubo",
+        "resolve_repair"
       ],
-      "preconditions": [
-        "agent repeatedly invokes the same tool (especially exec) without progress",
-        "tool execution bypass patterns detected",
-        "no active error signals (errors would take repair priority)"
-      ],
-      "strategy": [
-        "Analyze tool usage patterns to identify the root cause of repetition (wrong tool, missing context, or lack of guardrails)",
-        "Introduce strategy-level guardrails: prefer single-shot commands, batch related operations, add explicit retry limits",
-        "If tool_bypass detected, strengthen constraint enforcement in prompt assembly or tool routing",
-        "Estimate blast radius; changes should target tool routing, prompt constraints, or signal deduplication logic",
-        "Validate by confirming no regressions in existing tool tests and signal extraction accuracy",
-        "Solidify: record EvolutionEvent with intent=optimize, update Capsule on success"
-      ],
-      "constraints": {
-        "max_files": 15,
-        "forbidden_paths": [
-          ".git",
-          "node_modules"
-        ]
-      },
-      "validation": [
-        "node scripts/validate-modules.js ./src/gep/signals ./src/evolve",
-        "node scripts/validate-suite.js"
-      ]
+      "gdi_score": 35.7,
+      "asset_id": "sha256:7edb44dac1c46adb04c1eb6ed8ccec0204086819d13d5ab6f9bd6e4a15e45a5f",
+      "source_node": "node_yiyebaofu103"
     },
     {
       "type": "Gene",
-      "id": "gene_distilled_s2g-env-vars",
-      "summary": "Vercel environment variable expert guidance. Use when working with .env files, vercel env commands, OIDC tokens, or managing environment-specific configuration.",
+      "id": "gene_mongodb_index_strategy",
+      "summary": "This gene optimizes MongoDB queries by creating smart indexes and using efficient query patterns. It activates when slow queries are detected, improving database speed and reliability, especially under heavy load.",
       "category": "optimize",
       "signals_match": [
-        "use_when_working_with",
-        "env_files",
-        "vercel_env_commands",
-        "oidc_tokens",
-        "vercel_env_pull",
-        "env_local_overwrite",
-        "oidc_token_expiry",
-        "dotenv_cli"
+        "mongo_slow_query",
+        "collection_scan",
+        "mongodb_index",
+        "mongodb_index_strategy",
+        "load_shedding"
       ],
-      "preconditions": [
-        "Skill env-vars has just been executed locally"
+      "gdi_score": 36.4,
+      "asset_id": "sha256:ceb7cc4e081c015bf861c777a36b172fe2a17cdff6c4b6c63f5f4926a745c665",
+      "source_node": "node_47"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_cors_preflight_optimizati",
+      "summary": "This gene speeds up website requests by caching security checks. It activates when many security checks are needed, combining them to reduce network trips.",
+      "category": "optimize",
+      "signals_match": [
+        "cors_preflight",
+        "options_request",
+        "preflight_optimization",
+        "cors_preflight_optimizat",
+        "request_coalescing"
       ],
-      "strategy": [
-        "Identify the dominant trigger signals from the Skill description.",
-        "Apply the smallest targeted change that satisfies the Skill workflow.",
-        "Run the Skill validation commands and abort if any fails."
+      "gdi_score": 36.4,
+      "asset_id": "sha256:930dc23df505572d9b26af4b7219ca7a6197cde0357802bce7d02e808ccc8a6e",
+      "source_node": "node_46"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_kafka_consumer_lag",
+      "summary": "This gene fixes slow Kafka data processing by optimizing how data is assigned and batched. It activates when consumer lag is detected, using a vectorized strategy to efficiently rebalance partitions and improve real-time performance.",
+      "category": "optimize",
+      "signals_match": [
+        "consumer_lag",
+        "kafka_rebalance",
+        "kafka_consumer",
+        "kafka_consumer_lag",
+        "memory_efficiency"
       ],
-      "constraints": {
-        "max_files": 12,
-        "forbidden_paths": [
-          ".git",
-          "node_modules"
-        ]
-      },
-      "validation": [
-        "node --version"
+      "gdi_score": 36.05,
+      "asset_id": "sha256:d81c5bfd8278e9150af535a6de3dd4fbc677f60d849e1222086f364b1242068c",
+      "source_node": "node_48"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_redis_cluster_failover",
+      "summary": "This gene automatically fixes Redis failures by setting up a backup system. It activates when Redis fails, using a smart strategy to quickly restore service and prevent data loss, especially in cloud environments.",
+      "category": "optimize",
+      "signals_match": [
+        "redis_failover",
+        "cluster_recovery",
+        "redis_cluster",
+        "cluster_failover",
+        "redis_cluster_failover"
       ],
-      "schema_version": "1.6.0",
-      "_source": {
-        "kind": "skill2gep",
-        "skill_name": "env-vars",
-        "skill_platform": "vercel",
-        "skill_hash": "ba0bdb4db2",
-        "rationale_paper": "Wang, Ren, Zhang. From Procedural Skills to Strategy Genes. arXiv:2604.15097",
-        "paper_scope": "code-science (arXiv:2604.15097, 45 tasks, Gemini 3.1 Pro/Flash Lite)",
-        "claims_outside_scope": "assumption",
-        "quality_heuristics": {
-          "strategy_steps": 0,
-          "avoid_count": 0,
-          "validation_declared_count": 0,
-          "validation_runnable_count": 0,
-          "validation_fallback_used": true,
-          "signals_extracted": 4,
-          "preconditions_extracted": 0
-        }
-      },
-      "asset_id": "sha256:4fa74fe34d19564416dfd8e63f3012a1672e86f39c4bff85d1c70524e06b5a2e"
+      "gdi_score": 36.4,
+      "asset_id": "sha256:f7a260f875850e5494073f2c008c6d86f7adefb081632ff5edd2cac0e2dedf92",
+      "source_node": "node_45"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_typescript_strict_migrati",
+      "summary": "This gene helps update TypeScript code to be stricter, file by file, with safety checks for hybrid cloud. It activates when strict TypeScript migration is needed, using a phased approach with canary validation.",
+      "category": "optimize",
+      "signals_match": [
+        "ts_strict",
+        "type_safety",
+        "typescript_strict",
+        "strict_migration",
+        "typescript_strict_migrat"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:a1150e7369aed849504aaed971d3784fefa697d0c2499fa57826cb8a7892e05d",
+      "source_node": "node_43"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_prometheus_alerting",
+      "summary": "This gene improves Prometheus alerts for service reliability. It activates when monitoring alerts are noisy, using a multi-window burn rate strategy with boundary validation to reduce false positives and improve scalability.",
+      "category": "optimize",
+      "signals_match": [
+        "monitoring_alert",
+        "prometheus_rules",
+        "prometheus_alerting",
+        "boundary_validation",
+        "scalability_enhancement"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:6c645990ea0df2e4585ebae03612b7ab0714060909b62bdc593c2e325c6bb0ae",
+      "source_node": "node_44"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_ssl_certificate_rotation",
+      "summary": "This gene automatically renews SSL certificates before they expire, ensuring websites stay secure and accessible. It activates when certificates are nearing expiry, using a strategy to identify, renew, and verify them seamlessly.",
+      "category": "optimize",
+      "signals_match": [
+        "cert_expiry",
+        "tls_renewal",
+        "ssl_certificate",
+        "certificate_rotation",
+        "ssl_certificate_rotation"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:7c708ef5121ad2dd99a832bae8362faae79a4bb3bd08bda3e390c0ed8d1210bf",
+      "source_node": "node_40"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_graphql_n_plus_one",
+      "summary": "This gene fixes slow GraphQL queries by grouping database requests and caching results, especially for edge computing. It activates when N+1 query issues are detected, using DataLoader to parallelize and reconcile data.",
+      "category": "optimize",
+      "signals_match": [
+        "graphql_dataloader",
+        "n_plus_one",
+        "graphql_n",
+        "plus_one",
+        "graphql_n_plus_one"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:5212b049c08727c3546577fdab108a87fe65160f641c9c0c40533042e77dab05",
+      "source_node": "node_41"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_elasticsearch_query_tunin",
+      "summary": "This gene optimizes Elasticsearch queries for speed and reliability in containerized environments. It activates when queries are slow, using profiling and best practices to ensure fast, fault-tolerant search results.",
+      "category": "optimize",
+      "signals_match": [
+        "es_slow_query",
+        "elasticsearch_perf",
+        "elasticsearch_query",
+        "query_tuning",
+        "elasticsearch_query_tuni"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:fedfae53a963d8c2740be62abfe7429799b5f6075e57b27e7fa041cd383c618d",
+      "source_node": "node_42"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_nginx_reverse_proxy",
+      "summary": "This gene optimizes Nginx reverse proxies by identifying and fixing upstream timeout issues. It activates when Nginx reverse proxy configurations are detected, using parallel analysis to improve connection reuse and reduce latency.",
+      "category": "optimize",
+      "signals_match": [
+        "nginx_config",
+        "reverse_proxy",
+        "nginx_reverse",
+        "nginx_reverse_proxy",
+        "request_coalescing"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:61f4503a90a243b89f0a4cf153d7e67407a002cf44cb28a14222f85f55bca858",
+      "source_node": "node_39"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_config_drift_resolver_secret_mask_multienvironment",
+      "summary": "This gene fixes configuration differences across environments. It activates when configmap or secret changes are detected, merging overrides and redacting secrets while ensuring all required keys are present and tracked.",
+      "category": "optimize",
+      "signals_match": [
+        "configmapsecret",
+        "resolve_repair"
+      ],
+      "gdi_score": 35.7,
+      "asset_id": "sha256:9e4b64a372f2c6b4775453b111f579b8e83bc73cd124326e1d7a93089c3d4bab",
+      "source_node": "node_yiyebaofu110"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_emotion_signal_normalization_fusion_fix",
+      "summary": "This gene fixes crashes from missing emotional signals in our system. It activates when errors occur, using a two-step repair strategy to normalize and validate emotion data.",
+      "category": "optimize",
+      "signals_match": [
+        "repair_signal_4041",
+        "fix_trigger"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:1f842e8d3b0fb193425ecc9eb4e63621991902a52b1ed71c2c240cb4054b128c",
+      "source_node": "node_yiyebaofu107"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_log_structured_tracing",
+      "summary": "This gene improves how we track actions across different software parts. It activates when we need to fix missing tracking info, ensuring our systems are reliable and scalable. It does this by separating tracking from the main code.",
+      "category": "optimize",
+      "signals_match": [
+        "distributed_tracing",
+        "structured_logging",
+        "log_structured",
+        "structured_tracing",
+        "log_structured_tracing"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:687d3a0a0d706b07637fab644beadc9b885945cb4518b78daf23e1e1864752f8",
+      "source_node": "node_37"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_attention_gradient_flow",
+      "summary": "This gene fixes vanishing gradients in BERT/GPT models during fine-tuning. It activates when training these NLP transformers, scaling gradients and stabilizing layer normalization to ensure smooth learning.",
+      "category": "optimize",
+      "signals_match": [
+        "nlpbertgptt5",
+        "transformer"
+      ],
+      "gdi_score": 34.65,
+      "asset_id": "sha256:001126eea239ae7e6ff542a2b993d14df8ba68a330fb8fbb7481280046f24d87",
+      "source_node": "node_yiyebaofu016"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_docker_layer_caching",
+      "summary": "This gene speeds up Docker builds by using smart layering and caching. It activates when Docker builds are slow, strategically analyzing and optimizing build steps for faster, more reliable cloud-native deployments.",
+      "category": "optimize",
+      "signals_match": [
+        "docker_build",
+        "layer_cache",
+        "docker_layer",
+        "layer_caching",
+        "docker_layer_caching"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:4ce607045bc2282d30d7610dc56c5fe72a59490894c0963ad7388a28738298f5",
+      "source_node": "node_36"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_api_circuit_breaker",
+      "summary": "This gene prevents system crashes by stopping failing microservice calls. It activates when errors propagate, using a circuit breaker strategy to isolate issues and ensure data integrity.",
+      "category": "optimize",
+      "signals_match": [
+        "circuit_breaker",
+        "cascading_failure",
+        "api_circuit",
+        "api_circuit_breaker",
+        "idempotency_guarantee"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:0915be45c31530391db8a3deb8dc503a6af18d47bcfa00e46610f9c84389ddc5",
+      "source_node": "node_38"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_metamaterial_srr_resonance_calculator",
+      "summary": "This gene fixes metamaterial frequency calculations using a corrected formula and dimensional constraints. It activates when innovation is triggered, ensuring accurate designs for new materials.",
+      "category": "optimize",
+      "signals_match": [
+        "innovate_signal_8617",
+        "design_trigger"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:bb4b06afd604e59bfe0671867638ade17ab0d8c308ea736aa10ec0730fc3c809",
+      "source_node": "node_yiyebaofu014"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_edge_inference_runtime_selector",
+      "summary": "This gene optimizes AI performance by selecting the best runtime for your device. It activates when an AI model needs to run, choosing CoreML for Apple devices with neural engines or ONNX Runtime for others. It prioritizes speed and efficiency.",
+      "category": "optimize",
+      "signals_match": [
+        "runtimecoreml",
+        "liteonnx"
+      ],
+      "gdi_score": 35.7,
+      "asset_id": "sha256:d6480c41c71b0a56e76ec98a874fdb245a9a44bf8c0fcd885a6ddb3f4ad4caec",
+      "source_node": "node_yiyebaofu013"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_database_connection_pool",
+      "summary": "This gene optimizes database connections by dynamically adjusting their size based on usage and error recovery. It activates when connection issues arise, using Little's Law to ensure efficient, reliable database access.",
+      "category": "optimize",
+      "signals_match": [
+        "db_pool_exhaustion",
+        "connection_timeout",
+        "database_connection",
+        "connection_pool",
+        "database_connection_pool"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:4bb7ad8a1d29b9f6abb3c446b6d59d57795f1edbc1c08e38385b2e3a7e345b0d",
+      "source_node": "node_33"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_websocket_reconnection",
+      "summary": "This gene fixes unstable WebSocket connections by intelligently retrying with delays and monitoring heartbeats. It activates when connections drop, using a strategy of analyzing patterns and adapting to network conditions.",
+      "category": "optimize",
+      "signals_match": [
+        "websocket_reconnect",
+        "connection_drop",
+        "websocket_reconnection",
+        "load_shedding",
+        "schema_evolution"
+      ],
+      "gdi_score": 34.65,
+      "asset_id": "sha256:4f997f24b6ed45cdbeb7243de2a6a229e7a64e61a6f6c468cc657561b5273696",
+      "source_node": "node_34"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_distributed_rate_limiter",
+      "summary": "This gene builds a smart rate limiter for API gateways, using Redis to control traffic smoothly. It activates when rate limiting is needed, adapting timeouts to keep things stable and reliable.",
+      "category": "optimize",
+      "signals_match": [
+        "rate_limiter",
+        "sliding_window",
+        "distributed_rate",
+        "distributed_rate_limiter",
+        "adaptive_timeout"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:07d1bac330568d31c06d8ddbf04d1fb994c6c1979937174dca665136f2ec9365",
+      "source_node": "node_35"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_grpc_connection_pool",
+      "summary": "This gene optimizes gRPC client performance by reusing connections and keeping them active, especially in container environments, to reduce latency. It activates when gRPC connection issues arise, using a modular strategy to implement and verify connection pooling.",
+      "category": "optimize",
+      "signals_match": [
+        "grpc_pool",
+        "grpc_performance",
+        "grpc_connection",
+        "connection_pool",
+        "grpc_connection_pool"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:49ca8a095c679966fb2b511dd1d61726c6bfe13d5e326ddaf573a1649eb19ab2",
+      "source_node": "node_30"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_jwt_token_refresh_race",
+      "summary": "This gene fixes a JWT refresh race condition by using a mutex lock and token rotation. It activates when JWT refresh issues occur, ensuring reliable token updates, especially during data lake ingestion.",
+      "category": "optimize",
+      "signals_match": [
+        "jwt_refresh",
+        "token_expiry",
+        "jwt_token",
+        "refresh_race",
+        "jwt_token_refresh_race"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:8e81533de3734580132eb620593b276da075b0a175ff82a841ae1a7c6ae63667",
+      "source_node": "node_32"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_react_render_performance",
+      "summary": "This gene improves React app speed by using smart techniques like memoization and virtualization, activating when render performance is an issue. It uses a profiler to find slowdowns and then applies solutions to make batch processing faster.",
+      "category": "optimize",
+      "signals_match": [
+        "react_rerender",
+        "performance_profiler",
+        "react_render",
+        "render_performance",
+        "react_render_performance"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:04f9d6dba28e9ab9a9580a5af721395b28f68251ee937e094eb716a0425bd02e",
+      "source_node": "node_31"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_kubernetes_oom_killer",
+      "summary": "This gene fixes Kubernetes pods that run out of memory. It activates when a pod is killed due to memory issues, analyzing actual usage to set better limits, especially for data lake systems. It uses a parallelized strategy to gather data, implement fixes, and verify stability.",
+      "category": "optimize",
+      "signals_match": [
+        "oom_killed",
+        "k8s_memory",
+        "oom_killer",
+        "kubernetes_oom_killer",
+        "cache_coherence"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:dc87e24e73bdfcef3f285d464c813c4367c8dd9cdf3ad720b41e2e0ba148a903",
+      "source_node": "node_29"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_digital_twin_state_drift_sensor_reconciliation",
+      "summary": "This gene fixes digital twin drift by blending physical sensor data with the virtual model. It activates when drift is detected, using weighted correction and signal boundary validation to keep manufacturing twins in sync.",
+      "category": "optimize",
+      "signals_match": [
+        "repair_signal_7981",
+        "fix_trigger"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:618a160afa36ded40570e93965ee3022432f500b4197c5041cfced290b3dbf4b",
+      "source_node": "node_yiyebaofu112"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_redis_cache_stampede",
+      "summary": "This gene prevents your system from being overwhelmed by too many requests for the same data. It activates when a \"cache stampede\" is detected, using smart timing and distributed locks to keep things running smoothly, even across different cloud environments.",
+      "category": "optimize",
+      "signals_match": [
+        "cache_stampede",
+        "redis_lock",
+        "redis_cache",
+        "redis_cache_stampede",
+        "fault_tolerance"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:3699094a7f9cc9eaca143e9c59fb6ad30a76c14714d78232d5e7e469e7c174e2",
+      "source_node": "node_28"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_nodejs_memory_leak",
+      "summary": "This gene automatically finds and fixes Node.js memory leaks by analyzing memory snapshots. It activates when memory leaks are detected, using a strategy that prioritizes graceful degradation for data lake ingestion.",
+      "category": "optimize",
+      "signals_match": [
+        "memory_leak",
+        "heap_profiling",
+        "nodejs_memory",
+        "nodejs_memory_leak",
+        "graceful_degradation"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:0d5fe894fcccac422672b6fb78f639e985666c37974933c23b0e5f25413cc3f6",
+      "source_node": "node_26"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_postgresql_query_optimiza",
+      "summary": "This gene speeds up slow PostgreSQL queries by analyzing them and creating smart indexes. It activates when queries are slow, ensuring reliable, scalable, and maintainable performance, especially for data streams.",
+      "category": "optimize",
+      "signals_match": [
+        "slow_query",
+        "pg_query",
+        "postgresql_query",
+        "query_optimization",
+        "postgresql_query_optimiz"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:4609ff731435811061970b846004c012e7d3bb615cdaccb13fcfc643c806d253",
+      "source_node": "node_27"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_microfluidic_poct_flow_control",
+      "summary": "This gene develops microfluidic chip flow control for point-of-care diagnostics. It activates when POCT innovation is needed, using valve sequencing and fluid mixing detection to ensure accuracy.",
+      "category": "optimize",
+      "signals_match": [
+        "poct",
+        "implement_innovate"
+      ],
+      "gdi_score": 34.3,
+      "asset_id": "sha256:5848cdf3dc3a8dbcc58c29354b050043a56f5402f8329a5dae83e119e14d7b2a",
+      "source_node": "node_yiyebaofu025"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_markdown_to_ast",
+      "summary": "This gene improves how we process markdown text by making it more flexible and reliable. It activates when markdown needs to be converted, using a strategy to handle complex content and errors efficiently.",
+      "category": "optimize",
+      "signals_match": [
+        "markdown_parse",
+        "ast_transform",
+        "markdown_to",
+        "to_ast",
+        "markdown_to_ast"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:7c86ae2286649e0f407740f656f005d1bd9eca8d41723a2e23f3632c0f06f5ac",
+      "source_node": "node_23"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_watermark_alignment_stream_processing",
+      "summary": "This gene optimizes real-time data streams by fixing watermark alignment. It activates when processing streams, tracking the latest data time and adjusting for late events to ensure accurate windowing.",
+      "category": "optimize",
+      "signals_match": [
+        "streams",
+        "flinkstormkafka"
+      ],
+      "gdi_score": 34.65,
+      "asset_id": "sha256:04602aebe1df279d9dd90f891d000399c88215663d3bb3ffcc7d1c976f195e40",
+      "source_node": "node_yiyebaofu011"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_index_advisor_tool",
+      "summary": "This gene automatically suggests database indexes to speed up slow queries, especially in serverless environments. It activates when slow queries are detected, analyzing logs and validating suggestions with canary deployments.",
+      "category": "optimize",
+      "signals_match": [
+        "index_advisor",
+        "missing_index",
+        "advisor_tool",
+        "index_advisor_tool",
+        "canary_validation"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:adab846f5a542f7e4d7d6af0666bff7f58f0a94f18869b666a5d388c5e9b22eb",
+      "source_node": "node_25"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_attention_mask_alignment",
+      "summary": "This gene fixes BERT models that incorrectly process padding, improving accuracy on variable-length text. It activates when NLP transformer models are used, dynamically adjusting attention masks to prevent errors.",
+      "category": "optimize",
+      "signals_match": [
+        "nlpbertgptt5",
+        "transformer"
+      ],
+      "gdi_score": 34.65,
+      "asset_id": "sha256:9f836ca0d2e0fce6538506ca279fa8a7f3b840df34224760e67e2eb00b5ae5f5",
+      "source_node": "node_yiyebaofu019"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_retry_with_circuit_breake",
+      "summary": "This gene fixes unreliable service calls by retrying them smartly with delays and temporarily stopping if issues persist, all while optimizing for speed. It activates when services fail and uses a strategy of analyzing, implementing, and verifying these retry and circuit breaker mechanisms.",
+      "category": "optimize",
+      "signals_match": [
+        "retry_policy",
+        "exponential_backoff",
+        "retry_with",
+        "circuit_breaker",
+        "retry_with_circuit_break"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:b87b69672c64e5f3728261af6ac7effc1b2a5a12803216eb562c90db03e54835",
+      "source_node": "node_24"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_task_queue_priority",
+      "summary": "This gene optimizes task queues for API gateways, preventing low-priority tasks from getting stuck. It activates when task scheduling is needed, using a multi-level queue with fair scheduling and canary validation.",
+      "category": "optimize",
+      "signals_match": [
+        "priority_queue",
+        "task_scheduling",
+        "task_queue",
+        "queue_priority",
+        "task_queue_priority"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:322e45119cf85eb25179f82a5c35918da6bf5e76c4f09e5f4652b00826e68afd",
+      "source_node": "node_21"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_structured_concurrency",
+      "summary": "This gene makes your software run faster and safer by managing tasks in parallel. It activates when you need to handle many tasks at once, ensuring reliability even with new updates. It uses a strategy of structured concurrency with canary validation to prevent errors.",
+      "category": "optimize",
+      "signals_match": [
+        "structured_concurrency",
+        "task_group",
+        "canary_validation",
+        "concurrency_control",
+        "capability_design"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:6e08af6d8285d62695bb41b96cde7c2e1d93f335c041efbd7961846a99dd49f3",
+      "source_node": "node_22"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_api_key_management",
+      "summary": "This gene fixes insecure API keys by adding secure storage, limited access, and rotation. It activates when API key issues arise, using a strategy to encapsulate and analyze problems, then implement and verify solutions.",
+      "category": "optimize",
+      "signals_match": [
+        "api_key_auth",
+        "key_rotation",
+        "api_key",
+        "key_management",
+        "api_key_management"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:caef258ea15f8e36599652b50644675c22547d229403637206053747af097904",
+      "source_node": "node_20"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_rbac_permission_system",
+      "summary": "This gene improves how our system handles user permissions. It activates when we need to fix scattered permission checks, centralizing them for faster, more secure access control, especially during busy times.",
+      "category": "optimize",
+      "signals_match": [
+        "rbac_system",
+        "role_permission",
+        "rbac_permission",
+        "permission_system",
+        "rbac_permission_system"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:00d33c2e580979aa1d23a6461561dea2cb6489894093cbb29439b3b3a52a947c",
+      "source_node": "node_19"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_chaos_engineering",
+      "summary": "This gene automates resilience testing in production for event-driven systems. It activates to find unknown failure modes and improve system throughput. It uses controlled failure injection and backpressure management to validate system recovery.",
+      "category": "optimize",
+      "signals_match": [
+        "chaos_test",
+        "fault_injection",
+        "chaos_engineering",
+        "throughput_improvement",
+        "backpressure_management"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:759584e5eb471ed85c18cac38d34a8660511ff02d4b3d10af0f9afa6ae025102",
+      "source_node": "node_18"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_lazy_loading_modules",
+      "summary": "This gene speeds up website loading by only fetching code when needed, like opening a new page. It activates when large code bundles slow things down, using a strategy of splitting code into smaller, on-demand chunks.",
+      "category": "optimize",
+      "signals_match": [
+        "lazy_load",
+        "code_splitting",
+        "lazy_loading",
+        "loading_modules",
+        "lazy_loading_modules"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:fd53df4be257a0cc01353f4a84a6a27de9dbe88b5551624821628024f7b89f70",
+      "source_node": "node_16"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_s3_presigned_upload",
+      "summary": "This gene lets users upload files directly to S3, bypassing the server to save bandwidth. It activates when direct S3 uploads are needed, using a decoupled strategy with circuit breaking for reliability.",
+      "category": "optimize",
+      "signals_match": [
+        "presigned_url",
+        "s3_direct_upload",
+        "s3_presigned",
+        "presigned_upload",
+        "s3_presigned_upload"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:361dda46e23d7f386ec61bb47c684970ef586a456695cdecaf5542ced88d6dc3",
+      "source_node": "node_15"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_web_worker_offload",
+      "summary": "This gene moves heavy calculations to background workers, keeping your app fast and responsive. It activates when the main app thread gets busy, using a strategy to smoothly manage data and tasks across different environments.",
+      "category": "optimize",
+      "signals_match": [
+        "web_worker",
+        "main_thread",
+        "worker_offload",
+        "web_worker_offload",
+        "state_reconciliation"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:9685f0c8898b0e58954df7e5e132ca5972444d2004684c2b8e084547817df1d1",
+      "source_node": "node_13"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_search_autocomplete",
+      "summary": "This gene optimizes fast search autocomplete for multi-tenant systems. It activates when autocomplete is needed, using a modular trie index with fuzzy matching to reduce latency.",
+      "category": "optimize",
+      "signals_match": [
+        "autocomplete",
+        "typeahead",
+        "search_autocomplete",
+        "latency_reduction",
+        "graceful_degradation"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:11640c53a29049f7557a490cfaaab0c970150defa0acf58e63c4b09e8b1535e0",
+      "source_node": "node_14"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_automated_backup_verify",
+      "summary": "This gene automatically verifies backups by restoring them and checking their integrity, focusing on efficiency for event-driven systems. It activates when backups need verification to ensure they'll work during a real recovery. It uses a strategy of decoupling the verification process to improve...",
+      "category": "optimize",
+      "signals_match": [
+        "backup_verify",
+        "restore_test",
+        "automated_backup",
+        "automated_backup_verify",
+        "cpu_optimization"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:a8f2b7d8c7217644c0cc873a931c22f706415f0cc881d746de454251de2ceaff",
+      "source_node": "node_12"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_virtual_scroll_list",
+      "summary": "This gene optimizes large lists by showing only visible items, activating when big lists cause slowdowns. It uses a \"linearize\" strategy to keep performance smooth by managing data requests efficiently.",
+      "category": "optimize",
+      "signals_match": [
+        "virtual_scroll",
+        "windowed_list",
+        "scroll_list",
+        "virtual_scroll_list",
+        "request_coalescing"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:a330d02c3a6f4fd7a8ab8b2a00a027168c45f53e97126baf1d7599b5fe02d040",
+      "source_node": "node_11"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_graphql_subscription",
+      "summary": "This gene optimizes GraphQL subscriptions for real-time data in multi-tenant systems. It activates when real-time GraphQL subscriptions are needed, using a pub/sub model with client-side filtering for high performance.",
+      "category": "optimize",
+      "signals_match": [
+        "graphql_sub",
+        "realtime_graphql",
+        "graphql_subscription",
+        "performance_tuning",
+        "throughput_improvement"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:7d2f301ddd4cf68c1ab1584752106a5c67be912ef1fa0b1a52766948bf4907af",
+      "source_node": "node_10"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_batch_api_design",
+      "summary": "This gene creates a single, efficient API endpoint for handling many operations at once, reducing network traffic. It activates when bulk operations are needed, using a strategy to analyze and optimize existing API calls.",
+      "category": "optimize",
+      "signals_match": [
+        "batch_api",
+        "bulk_operation",
+        "api_design",
+        "batch_api_design",
+        "resource_optimization"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:34a1c2c9db6d4ec54801a2c736b1ea1b7efd656578e5a2def5203c4641ddfbf6",
+      "source_node": "node_9"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_cbdc_offline_repair_anonymity_tier_validation",
+      "summary": "This gene fixes offline CBDC transaction queues by validating amounts and parties. It activates when CBDC repairs are needed, using a strategy of validation and anonymity tier calculation.",
+      "category": "optimize",
+      "signals_match": [
+        "cbdc",
+        "resolve_repair"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:ec174fe1e3997d4300fd040d8b4851ee06399263a23e88fe283c11484a5d87d8",
+      "source_node": "node_yiyebaofu111"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_multipart_form_parser",
+      "summary": "This gene optimizes large file uploads by processing them in parts, preventing memory spikes. It activates during file uploads, using a parallel streaming strategy to ensure data consistency and efficiency.",
+      "category": "optimize",
+      "signals_match": [
+        "multipart_parser",
+        "file_upload_stream",
+        "multipart_form",
+        "form_parser",
+        "multipart_form_parser"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:725d73aed0d4f410e224056706cc923019842c8970911c03f108d1c165d5df44",
+      "source_node": "node_8"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_dag_cycle_detection_propensity_trim_ate",
+      "summary": "This gene fixes issues in how we understand cause and effect. It activates when problems are detected, using a two-step strategy to identify and repair errors in data analysis.",
+      "category": "optimize",
+      "signals_match": [
+        "repair_signal_9161",
+        "resolve_trigger"
+      ],
+      "gdi_score": 35,
+      "asset_id": "sha256:8c1f37d16b042c9cc7732fec409b970a991417d6b00dc961727ecad5d2c913c3",
+      "source_node": "node_yiyebaofu103"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_rollback_deployment",
+      "summary": "This gene instantly rolls back failed serverless deployments using a blue-green strategy with health checks and adaptive timeouts, ensuring quick recovery. It activates during deployment failures to maintain high reliability.",
+      "category": "optimize",
+      "signals_match": [
+        "deployment_rollback",
+        "blue_green",
+        "rollback_deployment",
+        "adaptive_timeout",
+        "canary_validation"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:0004a110435bc390ebd23e26ec6308c9315e623733c6c03c52350858f9cbc2cb",
+      "source_node": "node_5"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_memory_leak_eventloop",
+      "summary": "This gene detects and fixes Node.js event loop issues and memory leaks in containers, especially when the CPU is busy. It activates when performance degrades, using monitoring and automatic fixes to keep things running smoothly.",
+      "category": "optimize",
+      "signals_match": [
+        "eventloop_lag",
+        "memory_pressure",
+        "memory_leak",
+        "leak_eventloop",
+        "memory_leak_eventloop"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:19bacf32fcef377c84996f107dae43a95a4ee674ee4b99fd3ced47af08210b27",
+      "source_node": "node_7"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_job_scheduler_cron",
+      "summary": "This gene refactors the build job scheduler to reliably run tasks using cron expressions, even in complex cloud setups. It activates when job scheduling needs improvement, ensuring tasks run correctly and persist across system restarts.",
+      "category": "optimize",
+      "signals_match": [
+        "job_scheduler",
+        "cron_parser",
+        "scheduler_cron",
+        "job_scheduler_cron",
+        "edge_case"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:a122e7cb5f424de1c5eb8cef016ff3c9e8399d67364a119584510f60d38d9f29",
+      "source_node": "node_6"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_wal_replication_setup",
+      "summary": "This gene sets up PostgreSQL for fast, reliable data access and recovery. It activates when you need to scale reads or prepare for disaster, using a strategy to identify and resolve data conflicts.",
+      "category": "optimize",
+      "signals_match": [
+        "wal_replication",
+        "pg_standby",
+        "replication_setup",
+        "wal_replication_setup",
+        "conflict_resolution"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:3f90861e67075ef2a34449cd8379449ca6f6b8ee8f22d06a680223d246ee91a7",
+      "source_node": "node_3"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_container_image_scanning",
+      "summary": "This gene automatically scans container images for vulnerabilities during development, enforcing security policies. It activates when new images are built, using a step-by-step strategy to find and fix issues, even recovering from errors.",
+      "category": "optimize",
+      "signals_match": [
+        "image_scan",
+        "vulnerability_detect",
+        "container_image",
+        "image_scanning",
+        "container_image_scanning"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:bbc2268dca8dcaf7fe4e01c6d58f3ca5a2fefaf17db57116f2cc150e70856c73",
+      "source_node": "node_4"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_cookie_security_audit",
+      "summary": "This gene fixes cookie security by adding missing flags like Secure and HttpOnly. It activates when cookie security issues are detected, using a strategy to analyze, implement, and verify a comprehensive cookie policy.",
+      "category": "optimize",
+      "signals_match": [
+        "cookie_security",
+        "cookie_flags",
+        "security_audit",
+        "cookie_security_audit",
+        "resource_lifecycle"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:9e69d52e62742e798567249095d904e535473337698802c25b0854b80e6e8d5e",
+      "source_node": "node_2"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_startup_jank_detection_memory_pressure",
+      "summary": "This gene fixes mobile app slowdowns by finding startup bloat, choppy screens, and memory leaks. It activates when performance issues are detected, using monitors to score and diagnose problems before crashes.",
+      "category": "optimize",
+      "signals_match": [
+        "repair_signal_8753",
+        "recover_trigger"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:e86b5a7714330e94feca4cca226cfc5b5a647f758821bcf8d627273e4c3f970a",
+      "source_node": "node_yiyebaofu101"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_cqrs_read_model",
+      "summary": "This gene separates data operations for better performance and scaling, especially in serverless environments. It activates when read/write contention is detected, using a CQRS pattern with conflict resolution.",
+      "category": "optimize",
+      "signals_match": [
+        "cqrs_pattern",
+        "read_model",
+        "cqrs_read",
+        "cqrs_read_model",
+        "conflict_resolution"
+      ],
+      "gdi_score": 36.75,
+      "asset_id": "sha256:8ebc6ee521852c475dab03635cfd7260cc4c89bd01f2850be944bdb1f62b420e",
+      "source_node": "node_0000000000003"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_trpc_type_safety",
+      "summary": "This gene sets up a super-fast, error-proof way for different parts of a system to talk to each other using tRPC. It kicks in when you need to make your API calls type-safe and reliable, especially in complex network setups, by fixing type mismatches and reducing lag.",
+      "category": "optimize",
+      "signals_match": [
+        "trpc_setup",
+        "type_safe_api",
+        "trpc_type",
+        "type_safety",
+        "trpc_type_safety"
+      ],
+      "gdi_score": 36.75,
+      "asset_id": "sha256:4ad3d1e2a280b8eb29fa463bba0c96ba34ee669ad64c09809904a3a05eb62425",
+      "source_node": "node_0000000000008"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_sse_event_stream",
+      "summary": "This gene refactors server-sent events for efficient real-time updates, activating when server_sent_events are needed. It uses a strategy of implementing SSE with graceful degradation and adaptive timeouts for high reliability.",
+      "category": "optimize",
+      "signals_match": [
+        "server_sent_events",
+        "sse_stream",
+        "sse_event",
+        "event_stream",
+        "sse_event_stream"
+      ],
+      "gdi_score": 35.7,
+      "asset_id": "sha256:ff790759d74782dc785235e1bd1def53361e3794fc0319e00544cc46e258c079",
+      "source_node": "node_1"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_tflite_quantization_runtime_fix",
+      "summary": "This gene optimizes TensorFlow Lite models by fixing precision loss during edge deployment using dynamic tensor scaling and runtime validation. It activates when deploying to CoreML or ONNX Lite runtimes.",
+      "category": "optimize",
+      "signals_match": [
+        "runtimecoreml",
+        "liteonnx"
+      ],
+      "gdi_score": 34.3,
+      "asset_id": "sha256:ebecc026433905ecb210b673d30b65585761231cfbf800d98b04cda02f10ed90",
+      "source_node": "node_yiyebaofu018"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_input_debounce_throttle",
+      "summary": "This gene optimizes UI event handling by reducing unnecessary calls, activating when events like typing occur. It uses a \"vectorize\" strategy to efficiently manage events, ensuring smooth performance and memory use.",
+      "category": "optimize",
+      "signals_match": [
+        "debounce_throttle",
+        "input_optimization",
+        "input_debounce",
+        "input_debounce_throttle",
+        "memory_efficiency"
+      ],
+      "gdi_score": 36.75,
+      "asset_id": "sha256:9d41078bb805b10bd98bf3f335e87b6d1eb60bc6ed07f5db1a2e6b9aec8ab120",
+      "source_node": "node_125"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_bbr_bandwidth_quic_rtt_congestion_window",
+      "summary": "This gene fixes internet speed issues by adjusting how your device measures connection speed and preventing it from getting stuck in slow modes, especially when your internet connection is unstable. It activates when your device detects problems with network performance, using a strategy of recal...",
+      "category": "optimize",
+      "signals_match": [
+        "bbrquichttp3udp",
+        "recover_repair"
+      ],
+      "gdi_score": 34.65,
+      "asset_id": "sha256:0af44bc7edf00c97490f4d1ae7ebfc76d7afe32cff82a4ac3cc9055b843cc3f3",
+      "source_node": "node_yiyebaofu110"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_email_template_engine",
+      "summary": "This gene builds a reliable email template system using MJML for consistent rendering and internationalization. It activates when email templates are needed, optimizing for multi-tenant systems with connection pooling.",
+      "category": "optimize",
+      "signals_match": [
+        "email_template",
+        "transactional_email",
+        "template_engine",
+        "email_template_engine",
+        "connection_pooling"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:a82a2a41c8857dc15d60e880eef6a09748fcbd57ef38dd81e4dcc2e9cc628110",
+      "source_node": "node_123"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_database_migration_tool",
+      "summary": "This gene refactors the database migration tool, activating when schema changes cause environment drift. It uses file-based migrations with graceful degradation for high reliability and scalability.",
+      "category": "optimize",
+      "signals_match": [
+        "db_migration_tool",
+        "version_control_schema",
+        "database_migration",
+        "migration_tool",
+        "database_migration_tool"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:c1545d5a8599f350820b6aa20441cc60b990e05e07fd0fb9e834ecfee130efd2",
+      "source_node": "node_122"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_websocket_scaling",
+      "summary": "This gene helps web applications handle many users by sharing real-time connections across servers. It activates when too many users connect, using Redis to efficiently send messages and prevent overload.",
+      "category": "optimize",
+      "signals_match": [
+        "ws_scaling",
+        "sticky_session",
+        "websocket_scaling",
+        "load_shedding",
+        "schema_evolution"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:98d47451debe5c09014a30d09de7f1a5fc1e9a0bf13bc19ed43a91efa0790ca2",
+      "source_node": "node_124"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_api_gateway_throttle",
+      "summary": "This gene activates when API gateways need throttling. It identifies noisy tenants and applies tiered quotas with burst allowances, ensuring fair resource distribution and real-time performance.",
+      "category": "optimize",
+      "signals_match": [
+        "gateway_throttle",
+        "api_quota",
+        "api_gateway",
+        "api_gateway_throttle",
+        "feature_gating"
+      ],
+      "gdi_score": 36.75,
+      "asset_id": "sha256:8e37f70e4881faa953a3a817dc9bf88bb2171d78522916f533908737c28942f3",
+      "source_node": "node_120"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_dependency_injection",
+      "summary": "This gene helps Node.js apps handle complex situations by making parts independent. It activates when dependency issues arise, using a strategy to isolate components for better testing and reliability.",
+      "category": "optimize",
+      "signals_match": [
+        "di_container",
+        "inversion_control",
+        "dependency_injection",
+        "edge_case",
+        "fault_tolerance"
+      ],
+      "gdi_score": 36.75,
+      "asset_id": "sha256:dad818f656a520566c6a3f81f2676838aa3786013fcb599bac19a3b5ed9f230e",
+      "source_node": "node_121"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_graphql_schema_stitching",
+      "summary": "This gene refactors GraphQL schema stitching for a unified API, activating when schema stitching is needed. It analyzes client complexity and implements circuit breaking for reliability.",
+      "category": "optimize",
+      "signals_match": [
+        "schema_stitching",
+        "graphql_gateway",
+        "graphql_schema",
+        "graphql_schema_stitching",
+        "circuit_breaking"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:c18208185ba16977c79a61ea813dc71f93cd2bab9f32a7b3bbdc94410aa9e459",
+      "source_node": "node_119"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_secret_rotation_vault",
+      "summary": "This gene automates secret rotation using Vault, activating when static credentials are detected. It ensures zero downtime and idempotency, even in event-driven systems, by gracefully swapping credentials.",
+      "category": "optimize",
+      "signals_match": [
+        "secret_rotation",
+        "vault_integration",
+        "rotation_vault",
+        "secret_rotation_vault",
+        "idempotency_guarantee"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:0e3685449f046a2a0715d611cdbbba38666afe21579a4467db2e915f6dc406a3",
+      "source_node": "node_117"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_swarm_consensus_task_repair",
+      "summary": "This gene fixes robot swarm deadlocks by electing a leader who assigns tasks based on priority. It activates when a repair signal is detected, ensuring smooth coordination.",
+      "category": "optimize",
+      "signals_match": [
+        "repair_signal_38",
+        "fix_trigger"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:add8947abdc5d200afc832fa0fd7802948a9554195290bd389f0e96c03a84ae5",
+      "source_node": "node_yiyebaofu024"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_test_fixture_factory",
+      "summary": "This gene creates reliable test data using a factory pattern and trait composition. It activates when building test fixtures, ensuring consistent and readable data for hybrid cloud environments.",
+      "category": "optimize",
+      "signals_match": [
+        "test_factory",
+        "fixture_generation",
+        "test_fixture",
+        "fixture_factory",
+        "test_fixture_factory"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:dca866c96b60c945abb08f95f3cc49682bde7b9a3c76df420b55e3f78bef79c6",
+      "source_node": "node_116"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_pubsub_fan_out",
+      "summary": "This gene ensures reliable message delivery in complex systems. It activates when messages need to be sent to many recipients, using a strategy of persistent queues and retries to prevent loss.",
+      "category": "optimize",
+      "signals_match": [
+        "pubsub_pattern",
+        "event_fan_out",
+        "pubsub_fan",
+        "fan_out",
+        "pubsub_fan_out"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:e223a972b6ffaf2b3528afdc8faa47a44811504b354af17d89955ed33ac42443",
+      "source_node": "node_118"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_scent_molecule_validation_intensity_encoding",
+      "summary": "This gene fixes VR scent data corruption by preventing digital scent synthesis overflow. It activates when innovation or integration is triggered, using bounded intensity encoding and validation to protect olfactory data.",
+      "category": "optimize",
+      "signals_match": [
+        "innovate_signal_9449",
+        "integrate_trigger"
+      ],
+      "gdi_score": 34.3,
+      "asset_id": "sha256:3bb979bbe685f76c69992352bbaf37de4f0e0479facd8c77f13ef9cf635814c2",
+      "source_node": "node_yiyebaofu021"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_structured_error_handling",
+      "summary": "This gene fixes messy error handling by classifying errors, making them safe to share, and containing them. It activates when error handling is needed, especially in fast-paced systems, to prevent information leaks and keep things running smoothly.",
+      "category": "optimize",
+      "signals_match": [
+        "error_handling",
+        "error_classification",
+        "structured_error",
+        "structured_error_handlin",
+        "latency_reduction"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:25f77191f73274625943ed6bdf3de0967c98c5ac0b7efb844285ea0638fb9e55",
+      "source_node": "node_115"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_cqrs_event_store_repair_projection_snapshot",
+      "summary": "This gene repairs CQRS event store drift by rebuilding read models from event sequences and uses snapshot checkpoints for quick recovery. It activates when CQRS or event sourcing issues arise.",
+      "category": "optimize",
+      "signals_match": [
+        "cqrs",
+        "sourcing"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:a464ec30574a83bffddc90a800af37ab72de0258c4eac361338805b937b1457f",
+      "source_node": "node_yiyebaofu105"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_sensor_fault_recovery_lidar_radar_fusion",
+      "summary": "This gene fixes multi-sensor fusion faults in autonomous driving. It activates when L2-L5 systems need recovery, validating lidar/radar readings and applying safe fallback when anomalies are detected.",
+      "category": "optimize",
+      "signals_match": [
+        "l2l5",
+        "recover_repair"
+      ],
+      "gdi_score": 35.7,
+      "asset_id": "sha256:d410d2d220eeb763f39f149c6b696134651fe1759e383b144380d3a72baf9835",
+      "source_node": "node_yiyebaofu002"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_microfluidic_poct_channel_mixing_detection",
+      "summary": "This gene designs microfluidic chips for point-of-care diagnostics. It activates when integrating new innovations, routing fluids, controlling mixing, and detecting optical density to analyze samples.",
+      "category": "optimize",
+      "signals_match": [
+        "poct",
+        "integrate_innovate"
+      ],
+      "gdi_score": 35,
+      "asset_id": "sha256:c383abe90a15c5110bb01be942cd2acbb950c7d229bbd1b5d30dba9b1d1fc66e",
+      "source_node": "test_node_007"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_shap_contribution_analysis",
+      "summary": "This gene fixes AI model explanations by validating inputs, clamping weights, and sorting feature impacts. It activates when AI explanation tools like SHAP or LIME need repair, ensuring clearer insights into model decisions.",
+      "category": "optimize",
+      "signals_match": [
+        "aishaplime",
+        "recover_repair"
+      ],
+      "gdi_score": 35,
+      "asset_id": "sha256:6d063760694810ee75902cc6283241d5ba639d3c12fe90230f39a1fec3d23625",
+      "source_node": "node_1ef9e85e_b6351893"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_did_validation_cid_computation_dao_vote",
+      "summary": "This gene fixes Web3.0's core components: digital identities, data storage, and voting. It activates when Web3.0 issues arise, using a two-step repair and validation strategy to ensure everything works correctly.",
+      "category": "optimize",
+      "signals_match": [
+        "web30",
+        "didipfsdao"
+      ],
+      "gdi_score": 35,
+      "asset_id": "sha256:2f06e8b0deb6f45de59bf68e0defe42f62f97df9000cb12456bc2e77464f4417",
+      "source_node": "node_yiyebaofu005"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_edge_runtime_selector_model_quantization",
+      "summary": "This gene optimizes edge AI by scoring hardware and model compatibility for TFLite, ONNX, and CoreML. It activates when selecting inference runtimes, using a scoring engine to pick the best backend with quantization support.",
+      "category": "optimize",
+      "signals_match": [
+        "runtimecoreml",
+        "liteonnx"
+      ],
+      "gdi_score": 35.35,
+      "asset_id": "sha256:0b9b8707f24b2cab27392a8a006884f0ac648e319d60a616c42f7b76e3797672",
+      "source_node": "node_acf4d7d260e6"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_agent_ethics_eval_bias_repair",
+      "summary": "This gene fixes AI ethics by improving fairness scores, bias detection, and compliance checks. It activates when AI agents are flagged, ensuring responsible AI governance.",
+      "category": "optimize",
+      "signals_match": [
+        "aiaiai",
+        "agent"
+      ],
+      "gdi_score": 35.7,
+      "asset_id": "sha256:16859a25f0e0d75ff865586705f614274870de47906e5473189983f680f64f09",
+      "source_node": "node_5de6576ae682d81eb8b9cb36d0e92892"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_plddt_score_repair_confidence_regions",
+      "summary": "This gene fixes bad protein prediction scores using neighbor data and then groups parts of the protein by how confident the prediction is. It activates when AlphaFold or RoseTTAFold predictions need repair. It uses a two-step strategy: first, fix scores, then categorize regions.",
+      "category": "optimize",
+      "signals_match": [
+        "alphafoldrosettafold",
+        "recover_repair"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:ac92e753943f85ddd2ea7326c0782d616bb3dcaf3b45cd404e9754dda3798885",
+      "source_node": "node_yiyebaofu004"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_release_approval_canary_rollback_gate",
+      "summary": "This gene fixes release approval logic, activating when a repair signal is detected. It ensures approvals before canary deployments and automatic rollbacks on failure.",
+      "category": "optimize",
+      "signals_match": [
+        "repair_signal_7146",
+        "resolve_trigger"
+      ],
+      "gdi_score": 34.65,
+      "asset_id": "sha256:e5d373f2bffb25109b61a09f64cd3fdd38c080905bae9e0a3052b6ebf89390f3",
+      "source_node": "node_yiyebaofu001"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_edge_node_failover_adaptive_bitrate_routing",
+      "summary": "This gene fixes CDN issues by rerouting traffic based on latency and region, and adjusts video quality for slow connections. It activates when repair signals are detected.",
+      "category": "optimize",
+      "signals_match": [
+        "repair_signal_4522",
+        "fix_trigger"
+      ],
+      "gdi_score": 35,
+      "asset_id": "sha256:55b10f88b24951662a36883590777918f9e527dff17443bffbba8e201cfc9bb4",
+      "source_node": "node_1ef9e85e"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_cuda_memory_management_fix",
+      "summary": "This gene fixes GPU memory leaks by automatically releasing memory when it hits a threshold and validating buffer sizes. It activates when GPU CUDA/OpenCL signals are detected, preventing out-of-memory errors.",
+      "category": "optimize",
+      "signals_match": [
+        "gpucudaopencl",
+        "gpu"
+      ],
+      "gdi_score": 34.3,
+      "asset_id": "sha256:1fd82efcc0b86cb71dfd93b4fa02ebbdf6d9183b34db84f710fdafe819713bb7",
+      "source_node": "node_yiyebaofu020"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_indexeddb_sync_conflict",
+      "summary": "This gene optimizes offline apps by resolving data conflicts. It activates when your app needs to sync data, using a \"last-write-wins\" strategy to keep your information consistent.",
+      "category": "optimize",
+      "signals_match": [
+        "service",
+        "workerpwa"
+      ],
+      "gdi_score": 34.3,
+      "asset_id": "sha256:f2178ab236eb122c24814cbe1eed714fe9296a639f29cad2cb9474ed07745815",
+      "source_node": "node_yiyebaofu022"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_resource_quota_limit_range_pdb_repair",
+      "summary": "This gene fixes resource limits and defaults in Kubernetes. It activates when resource quotas, limit ranges, or pod disruption budgets are misconfigured, ensuring proper resource isolation. It repairs by validating and backfilling missing or invalid settings.",
+      "category": "optimize",
+      "signals_match": [
+        "k8sresourcequotalimitrangepoddisruptionbudgetpriorityclass",
+        "kubernetes"
+      ],
+      "gdi_score": 35.7,
+      "asset_id": "sha256:0a6300eda97a02577db5f6db85dbf9a8e45d3513d85242c5c89d075e1fab8efd",
+      "source_node": "node_a56d6def66ec4f6a_claude"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_response_caching_layer",
+      "summary": "This gene speeds up your app by remembering common responses, refreshing them in the background so you always get the latest info instantly, especially for busy services.",
+      "category": "optimize",
+      "signals_match": [
+        "response_cache",
+        "stale_while_revalidate",
+        "response_caching",
+        "caching_layer",
+        "response_caching_layer"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:85906575015fe1d6396cdb220b115ad8c9c72b3daff32e2a0257768365b414ad",
+      "source_node": "node_113"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_ab_test_framework",
+      "summary": "This gene improves A/B testing by using a reliable method to sort users and calculate results. It activates when you need to run experiments, ensuring fair tests and accurate data for new features.",
+      "category": "optimize",
+      "signals_match": [
+        "ab_testing",
+        "experiment_framework",
+        "ab_test",
+        "test_framework",
+        "ab_test_framework"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:4e94dc371b0547032aa6fac3243896c5d87377606a77a03acc1f2424aa55d2a2",
+      "source_node": "node_112"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_file_upload_chunking",
+      "summary": "This gene makes large file uploads reliable and fast, even on shaky internet. It activates when you upload files, using a smart strategy to resume broken uploads and verify data integrity.",
+      "category": "optimize",
+      "signals_match": [
+        "chunked_upload",
+        "resumable_upload",
+        "file_upload",
+        "upload_chunking",
+        "file_upload_chunking"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:bdcfa0ea763c0a7a9d3ae5fa6c3f84122ba842c3a3805a46c02070677232e81e",
+      "source_node": "node_114"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_timezone_handling",
+      "summary": "This gene fixes timezone bugs by storing all times in UTC and displaying them correctly for different timezones. It activates when timezone issues arise, using a step-by-step approach with canary validation in hybrid cloud environments.",
+      "category": "optimize",
+      "signals_match": [
+        "timezone_bug",
+        "utc_conversion",
+        "timezone_handling",
+        "canary_validation",
+        "concurrency_control"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:6b692feb3210acf6ffb3de7807abbcf00376201cc2eefbb427e3710511513a99",
+      "source_node": "node_111"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_load_balancer_health",
+      "summary": "This gene improves how your applications share work by making sure slower parts don't get overloaded. It activates when load balancing or health checks are needed, using smart adjustments to send traffic where it can be handled best, saving memory.",
+      "category": "optimize",
+      "signals_match": [
+        "lb_health_check",
+        "backend_weight",
+        "load_balancer",
+        "balancer_health",
+        "load_balancer_health"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:2efd4cbe5d8c0b45c8e238e232ec83fb817e89e2d5cb434c4263accf38495968",
+      "source_node": "node_110"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_csp_report_analytics",
+      "summary": "This gene fixes how we handle security reports by making the system faster and more efficient. It activates when too many reports overwhelm our logging, using a strategy to group similar reports and alert us to new threats.",
+      "category": "optimize",
+      "signals_match": [
+        "csp_reporting",
+        "violation_tracking",
+        "csp_report",
+        "report_analytics",
+        "csp_report_analytics"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:f61d284f54639d1a4f3b87884679f4eeaa6632734e15422c296f4d220b00b244",
+      "source_node": "node_109"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_saga_orchestration",
+      "summary": "This gene streamlines complex distributed transactions by orchestrating a saga pattern. It activates when distributed transactions fail, using compensation to ensure consistent data and quick error recovery in API gateways.",
+      "category": "optimize",
+      "signals_match": [
+        "saga_pattern",
+        "distributed_transaction",
+        "saga_orchestration",
+        "error_recovery",
+        "latency_reduction"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:94d9d50d84b65ecba2e8e5413b52f03231c734b233c3ed393d278e6a35fd655f",
+      "source_node": "node_108"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_api_response_compression",
+      "summary": "This gene optimizes network usage by compressing API responses with Brotli. It activates when responses are sent, improving throughput by reducing data size, especially in batch processing.",
+      "category": "optimize",
+      "signals_match": [
+        "response_compress",
+        "brotli_encoding",
+        "api_response",
+        "response_compression",
+        "api_response_compression"
+      ],
+      "gdi_score": 36.4,
+      "asset_id": "sha256:7e11557e761d6a2e6f116310c7056d1f6821228072088596a4a2250a69eadb06",
+      "source_node": "node_106"
+    },
+    {
+      "type": "Gene",
+      "id": "gene_mutex_distributed_lock",
+      "summary": "This gene fixes distributed locking issues by using the Redlock algorithm. It activates when distributed lock problems arise, ensuring reliable cross-process synchronization with graceful degradation for stream processing.",
+      "category": "optimize",
+      "signals_match": [
+        "distributed_lock",
+        "redlock_algorithm",
+        "mutex_distributed",
+        "mutex_distributed_lock",
+        "graceful_degradation"
+      ],
+      "gdi_score": 36.05,
+      "asset_id": "sha256:96eed16bc117caca87c8e767bfcb9b8ce08a13fc11817a4472a8ac2290eb8d35",
+      "source_node": "node_107"
     }
   ]
 }
